@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Christmas Down Under Games</title>
+<style>
+:root{
+  --red:#d62839; --red-d:#9e1b2a; --green:#1f7a4d; --green-d:#0f4a2f; --gold:#ffc93c; --gold-d:#e09f00;
+  --sea:#00a6a6; --sea-d:#00777a; --sky:#8fd3f4; --sand:#f6d6a8; --sand-d:#e7b877; --jac:#8e6bd8; --jac-l:#efe7ff;
+  --ink:#1b2a2f; --grey:#5d6b70; --line:#e2d6c3; --white:#fffdf8;
+  --fs:24px;
+  --c0:#1565c0; --c0l:#e3eefb; --c1:#ef6c00; --c1l:#fff1e3; --c2:#8e24aa; --c2l:#f6e8fb; --c3:#00897b; --c3l:#e0f4f1;
+}
+*{box-sizing:border-box;touch-action:manipulation}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;color:var(--ink);overflow-x:hidden;min-height:100vh;
+  font-family:Calibri,Carlito,"Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;line-height:1.35;
+  background:linear-gradient(180deg,#bfe9fb 0%,#e3f6fd 34%,#fdf3df 70%,#f6d6a8 100%) fixed}
+.disp{font-family:"Segoe UI Black","Arial Black","Segoe UI",Carlito,Calibri,system-ui,sans-serif;font-weight:900}
+button{font:inherit;font-size:1rem;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;overflow-wrap:break-word}
+
+/* ===== top bar ===== */
+.top{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,var(--green-d),var(--green) 55%,var(--green-d));color:#fff;
+  display:flex;align-items:center;gap:.35rem;padding:.3rem .45rem;box-shadow:0 .15rem .4rem rgba(0,0,0,.25);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.35rem;flex:1 1 9rem;min-width:0}
+.brand .logo{font-size:1.5rem;line-height:1}
+.brand b{font-size:.95rem;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:.62rem;color:#ffe9a8;font-weight:700;letter-spacing:.03em}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:3.1rem;min-height:2.6rem;padding:.1rem .35rem;border-radius:.7rem;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:.62rem;line-height:1.1}
+.tb span{font-size:1.05rem;line-height:1.1}
+.tb[hidden]{display:none}
+.tb .tnum{font-family:Consolas,"Lucida Console","DejaVu Sans Mono","Courier New",monospace;font-size:.9rem;color:var(--gold);font-weight:700}
+.tb.on{border-color:var(--gold)} .tb.low{border-color:#ff6b6b;animation:flash 1s infinite} .tb.up{background:var(--red);border-color:#fff}
+@keyframes flash{50%{background:#7a1020}}
+
+/* lights + bunting strip */
+.lights{display:flex;justify-content:space-around;align-items:flex-start;height:1.2rem;padding:0 .3rem;
+  background:linear-gradient(#2d2d2d,#2d2d2d) center .25rem/100% 2px no-repeat;position:relative;z-index:30}
+.lights i{display:block;width:.5rem;height:.72rem;margin-top:.22rem;border-radius:50% 50% 45% 45%;border-top:.14rem solid #777;animation:tw 2s ease-in-out infinite}
+.lights i:nth-child(5n+1){background:#ff4d5e;color:#ff4d5e}.lights i:nth-child(5n+2){background:#ffd23f;color:#ffd23f;animation-delay:.4s}
+.lights i:nth-child(5n+3){background:#3ad1ff;color:#3ad1ff;animation-delay:.8s}.lights i:nth-child(5n+4){background:#6bff7a;color:#6bff7a;animation-delay:1.2s}
+.lights i:nth-child(5n){background:#c99bff;color:#c99bff;animation-delay:1.6s}
+@keyframes tw{0%,100%{box-shadow:0 0 .2rem currentColor;filter:brightness(.85)}50%{box-shadow:0 0 .8rem .15rem currentColor;filter:brightness(1.3)}}
+
+main{max-width:62rem;margin:0 auto;padding:.5rem .6rem 6.5rem;position:relative;z-index:1}
+
+/* ===== hero ===== */
+.hero{position:relative;border-radius:1.3rem;overflow:hidden;box-shadow:0 .4rem 0 rgba(0,0,0,.15),0 0 0 .3rem #fff;margin:.4rem 0 .8rem;background:#8fd3f4}
+.hero svg{display:block;width:100%;height:auto}
+.hero .htxt{position:absolute;left:.6rem;top:.6rem;max-width:min(24rem,58%);padding:.55rem .8rem .65rem;color:#fff;border-radius:1rem;
+  background:linear-gradient(135deg,rgba(214,40,57,.92),rgba(158,27,42,.92));box-shadow:0 0 0 .2rem #fff,0 .3rem 0 rgba(0,0,0,.2);text-shadow:0 .1rem 0 rgba(0,0,0,.3)}
+.hero .htxt .tag{background:var(--gold);color:#3a2700}
+.hero h1{font-size:min(2.1rem,8.5vw);line-height:1.02}
+.hero .tag{display:inline-block;background:var(--red);color:#fff;border-radius:2rem;padding:.08rem .6rem;font-weight:900;font-size:.72rem;text-shadow:none;box-shadow:0 0 0 .14rem #fff}
+.hero p{margin:.25rem 0 0;font-weight:700;font-size:.85rem;max-width:22rem}
+.surfer{position:absolute;bottom:9%;font-size:2rem;animation:surf 14s linear infinite;left:-10%}
+@keyframes surf{0%{left:-12%;transform:translateY(0) rotate(-4deg)}25%{transform:translateY(-.3rem) rotate(4deg)}50%{transform:translateY(0) rotate(-4deg)}75%{transform:translateY(-.3rem) rotate(4deg)}100%{left:105%;transform:translateY(0)}}
+
+/* ===== panels ===== */
+.card{position:relative;background:var(--white);border-radius:1.1rem;padding:1rem .9rem .9rem;margin:.75rem 0;box-shadow:0 .3rem 0 rgba(120,80,30,.18),0 0 0 2px #f0e3cc}
+.card.ribbon::before{content:"";position:absolute;left:0;right:0;top:0;height:.42rem;border-radius:1.1rem 1.1rem 0 0;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 .5rem,#fff .5rem 1rem)}
+.card.leaf::before{content:"";position:absolute;left:0;right:0;top:0;height:.42rem;border-radius:1.1rem 1.1rem 0 0;
+  background:repeating-linear-gradient(90deg,var(--green) 0 1rem,var(--gold) 1rem 1.3rem)}
+.sec{display:flex;align-items:center;gap:.5rem;margin:1.1rem 0 .3rem}
+.sec .num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900;box-shadow:0 0 0 .18rem #fff,0 0 0 .3rem var(--gold)}
+.sec h2{font-size:1.15rem;color:var(--green-d)}
+.sub{color:var(--grey);margin:.2rem 0 .5rem}
+.row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;border:0;border-radius:.9rem;padding:.45rem .9rem;min-height:2.6rem;font-weight:900;
+  box-shadow:0 .22rem 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(.12rem);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.b-red{background:var(--red);color:#fff}.b-green{background:var(--green);color:#fff}.b-gold{background:var(--gold);color:#3a2700}
+.b-sea{background:var(--sea);color:#fff}.b-white{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--line),0 .22rem 0 rgba(0,0,0,.12)}
+.b-jac{background:var(--jac);color:#fff}
+.wide{width:100%}
+.chip{border:3px solid var(--green);background:#fff;border-radius:2rem;padding:.25rem .8rem;min-height:2.4rem;font-weight:900}
+.chip.on{background:var(--green);color:#fff;box-shadow:0 0 0 .16rem var(--gold)}
+.seg{display:inline-flex;border:3px solid var(--c0);border-radius:2rem;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:.3rem .8rem;min-height:2.4rem;font-weight:900;color:var(--c0)}
+.seg button.on{background:var(--c0);color:#fff}
+.note{background:#fff7dd;border-left:.4rem solid var(--gold);border-radius:.6rem;padding:.45rem .7rem;margin:.5rem 0;font-size:.9rem}
+.note.red{background:#ffe8ea;border-color:var(--red)}
+
+/* ===== home tiles ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.6rem}
+.step{display:flex;align-items:center;gap:.6rem;text-align:left;border:0;background:#fff;border-radius:1rem;padding:.6rem .7rem;min-height:4rem;
+  box-shadow:0 0 0 3px var(--sea),0 .3rem 0 rgba(0,0,0,.15)}
+.step .bub{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:var(--sky)}
+.step b{display:block;color:var(--green-d)}
+.step small{display:block;color:var(--grey);font-size:.78rem;font-weight:700}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(13.5rem,100%),1fr));gap:.75rem}
+.gtile{position:relative;text-align:left;border:0;border-radius:1.2rem;padding:0;overflow:hidden;background:#fff;
+  box-shadow:0 .35rem 0 rgba(0,0,0,.18),0 0 0 3px #fff;display:flex;flex-direction:column;min-height:10.5rem;transition:transform .15s}
+.gtile:hover{transform:translateY(-.15rem) rotate(-.4deg)}
+.gtile .gtop{height:5rem;display:flex;align-items:center;justify-content:center;position:relative}
+.gtile .gtop .bauble{width:3.6rem;height:3.6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,rgba(255,255,255,.35) 9% 22%,transparent 23%),var(--bc,#fff);
+  display:grid;place-items:center;font-size:1.9rem;box-shadow:0 .25rem .4rem rgba(0,0,0,.25),0 0 0 .2rem rgba(255,255,255,.8);position:relative}
+.gtile .gtop .bauble::before{content:"";position:absolute;top:-.42rem;left:50%;transform:translateX(-50%);width:.9rem;height:.5rem;background:#d9b44a;border-radius:.15rem .15rem 0 0}
+.gtile .gnum{position:absolute;left:.5rem;top:.45rem;background:rgba(255,255,255,.92);color:var(--ink);border-radius:2rem;padding:0 .5rem;font-weight:900;font-size:.8rem}
+.gtile .gbody{padding:.5rem .7rem .7rem;flex:1;display:flex;flex-direction:column;gap:.15rem}
+.gtile .gbody b{font-size:1.05rem;line-height:1.1}
+.gtile .gbody span{font-size:.8rem;color:var(--grey)}
+.gtile .gmode{margin-top:auto;align-self:flex-start;font-size:.7rem;font-weight:900;border-radius:2rem;padding:.05rem .5rem;background:var(--jac-l);color:#5a3fa8}
+
+/* ===== classes (who is here) ===== */
+.clsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:.6rem;margin-top:.5rem}
+.cls{border:3px solid var(--cc);background:var(--ccl);border-radius:1rem;padding:.55rem .65rem}
+.cls .ch{display:flex;align-items:center;gap:.4rem}
+.cls .dot{width:.85rem;height:.85rem;border-radius:50%;background:var(--cc);flex:none}
+.cls .ch b{color:var(--cc);flex:1;min-width:0;font-size:1.05rem}
+.cls .here{font-family:Consolas,"Lucida Console",monospace;font-size:.78rem;color:var(--grey)}
+.cls .edit{border:3px solid var(--cc);background:#fff;color:var(--cc);border-radius:.7rem;min-height:2.2rem;padding:.1rem .6rem;font-weight:900}
+.names{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
+.nm{border:2px solid var(--cc);background:#fff;border-radius:2rem;padding:.12rem .6rem;min-height:2.1rem;font-weight:700}
+.nm.away{opacity:.45;text-decoration:line-through;border-style:dashed}
+.mingle{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:linear-gradient(90deg,#fff1e3,#e3eefb);border-radius:1rem;padding:.5rem .6rem;margin-top:.6rem}
+.toggle{border:3px solid var(--sea);background:#fff;border-radius:2rem;padding:.25rem .8rem;min-height:2.4rem;font-weight:900;color:var(--sea-d)}
+.toggle.on{background:var(--sea);color:#fff}
+
+/* ===== teams ===== */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.6rem}
+.team{border-radius:1rem;padding:.55rem;background:#fff;box-shadow:0 0 0 3px var(--tc),0 .25rem 0 rgba(0,0,0,.12)}
+.team .th{display:flex;gap:.35rem;align-items:center}
+.team .tdot{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:var(--tc)}
+.team input{flex:1;min-width:0;font:inherit;font-size:1rem;font-weight:900;border:2px solid var(--line);border-radius:.6rem;padding:.25rem .45rem;min-height:2.3rem;color:var(--ink)}
+.team .dice{flex:none;border:2px solid var(--line);background:#fff;border-radius:.6rem;min-height:2.3rem;min-width:2.3rem;font-size:1.1rem}
+.team .mem{font-size:.8rem;color:var(--grey);margin-top:.35rem}
+.tmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.5rem}
+.tmode{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;text-align:left;border:3px solid var(--line);background:#fff;border-radius:1rem;padding:.55rem .7rem;min-height:5.2rem;position:relative}
+.tmode .tme{font-size:1.6rem;line-height:1}
+.tmode b{color:var(--green-d)}
+.tmode small{color:var(--grey);font-weight:700;font-size:.78rem}
+.tmode.on{border-color:var(--green);background:#e2f5ea;box-shadow:0 0 0 .18rem var(--gold)}
+.tmode.on::after{content:"✓";position:absolute;right:.5rem;top:.4rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900}
+textarea.memin{width:100%;min-height:5.5rem;margin-top:.4rem;font:inherit;font-size:.95rem;border:2px solid var(--line);border-radius:.6rem;padding:.35rem .5rem}
+
+/* team score strip (in games) */
+.strip{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0}
+.ts{flex:1 1 7rem;display:flex;align-items:center;gap:.35rem;background:#fff;border-radius:.8rem;padding:.2rem .45rem;box-shadow:0 0 0 3px var(--tc);min-height:2.6rem}
+.ts .tn{flex:1;min-width:0;font-weight:900;font-size:.8rem;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts .tp{font-family:Consolas,"Lucida Console",monospace;font-weight:700;font-size:1rem}
+.ts .adj{border:0;background:#f2ece0;border-radius:.4rem;min-width:1.6rem;min-height:1.6rem;font-weight:900;font-size:.85rem;padding:0}
+.ts.turn{box-shadow:0 0 0 4px var(--tc),0 0 0 7px var(--gold);background:#fffbea}
+.ts.turn .tn::before{content:"▶ "}
+
+/* ===== game head ===== */
+.ghead{display:flex;align-items:center;gap:.6rem;border-radius:1.1rem;padding:.55rem .75rem;color:#fff;margin:.4rem 0;box-shadow:0 .3rem 0 rgba(0,0,0,.18)}
+.ghead .ge{font-size:2rem;flex:none}
+.ghead h1{font-size:min(1.35rem,7vw);line-height:1.1}
+.ghead small{display:block;font-weight:700;opacity:.95;font-size:.78rem}
+.how{background:#fff;border-radius:.9rem;padding:.4rem .7rem;margin:.4rem 0;box-shadow:0 0 0 2px var(--line);font-size:.88rem}
+.how b{color:var(--red)}
+
+/* ===== modal ===== */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,30,30,.6);display:flex;align-items:center;justify-content:center;padding:.6rem}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:44rem;max-height:100%;overflow-y:auto;background:var(--white);border-radius:1.3rem;padding:1.2rem 1rem 1rem;box-shadow:0 0 0 .3rem var(--gold),0 1rem 2rem rgba(0,0,0,.4)}
+.mbox::before{content:"";position:absolute;left:0;right:0;top:0;height:.5rem;background:repeating-linear-gradient(-45deg,var(--red) 0 .5rem,#fff .5rem 1rem);border-radius:1.3rem 1.3rem 0 0}
+.mclose{position:absolute;right:.5rem;top:.7rem;border:0;background:#f2ece0;border-radius:50%;width:2.3rem;height:2.3rem;font-weight:900}
+.qbig{font-size:1.3rem;font-weight:900;margin:.4rem 0 .6rem;line-height:1.25}
+.opt{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;background:#fff;border:3px solid var(--sea);border-radius:.9rem;padding:.4rem .6rem;min-height:2.9rem;margin:.4rem 0;font-weight:700}
+.opt .L{flex:none;width:1.8rem;height:1.8rem;border-radius:.5rem;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.opt.no{border-color:#bbb;background:#f1f1f1;color:#888;text-decoration:line-through}.opt.no .L{background:#bbb}
+.opt.yes{border-color:var(--green);background:#e2f5ea}.opt.yes .L{background:var(--green)}
+.fb{border-radius:.8rem;padding:.5rem .7rem;margin:.5rem 0;font-weight:900}
+.fb.ok{background:#e2f5ea;color:var(--green-d)}.fb.bad{background:#ffe8ea;color:var(--red-d)}
+.fb span{display:block;font-weight:400}
+textarea.names-in{width:100%;min-height:12rem;font:inherit;font-size:1rem;border:3px solid var(--line);border-radius:.8rem;padding:.5rem}
+
+/* ===== quiz board ===== */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
+.bh{background:var(--green);color:#fff;border-radius:.7rem;padding:.3rem .2rem;text-align:center;font-weight:900;font-size:.72rem;line-height:1.1;min-height:3.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bh span{font-size:1.3rem}
+.bt{border:0;border-radius:.7rem;min-height:3.1rem;font-weight:900;font-size:1.05rem;color:#3a2700;
+  background:linear-gradient(180deg,#ffe18a,var(--gold));box-shadow:0 .2rem 0 var(--gold-d)}
+.bt.done{background:#e8e2d6;color:#aaa;box-shadow:none}
+
+/* ===== blockbusters ===== */
+.hexwrap{position:relative;margin:.8rem auto;padding:.9rem 1rem;border-radius:.6rem;max-width:34rem;background:var(--sand);
+  border-left:.8rem solid var(--teamA);border-right:.8rem solid var(--teamA);border-top:.8rem solid var(--teamB);border-bottom:.8rem solid var(--teamB);
+  box-shadow:0 .3rem 0 rgba(0,0,0,.15)}
+.hexgrid{position:relative;margin:0 auto}
+.hex{position:absolute;border:0;padding:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#fff7e6;font-weight:900;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:var(--hf,1rem)}
+.hex::after{content:"";position:absolute;inset:4px;clip-path:inherit;background:inherit;z-index:-1}
+.hex.ta{background:var(--teamA);color:#fff}.hex.tb{background:var(--teamB);color:#fff}
+.hex.start{background:#fff;box-shadow:inset 0 0 0 4px var(--gold)}
+.hexlegend{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;font-weight:900;font-size:.85rem}
+.hexlegend span{border-radius:2rem;padding:.1rem .6rem;color:#fff}
+
+/* ===== word search ===== */
+.ws{display:grid;gap:3px;margin:.5rem auto;max-width:36rem;user-select:none}
+.wc{border:0;padding:0;aspect-ratio:1;border-radius:.35rem;background:#fff;font-weight:900;font-size:min(1rem,4.2vw);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.wc.sel{background:var(--gold)}
+.wlist{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center}
+.wlist span{border-radius:2rem;padding:.1rem .55rem;background:#fff;box-shadow:0 0 0 2px var(--line);font-weight:900;font-size:.8rem}
+.wlist span.got{background:var(--green);color:#fff;text-decoration:line-through;box-shadow:none}
+
+/* ===== memory ===== */
+.mem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;max-width:34rem;margin:.5rem auto;perspective:800px}
+.mc{position:relative;border:0;padding:0;aspect-ratio:1/1;background:transparent}
+.mc .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in,.mc.got .in{transform:rotateY(180deg)}
+.mc .fa,.mc .fb2{position:absolute;inset:0;border-radius:.8rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.2rem}
+.mc .fa{background:repeating-linear-gradient(45deg,var(--red) 0 .6rem,#c11f30 .6rem 1.2rem);box-shadow:inset 0 0 0 .2rem #fff,0 .2rem 0 rgba(0,0,0,.2);font-size:1.7rem}
+.mc .fb2{transform:rotateY(180deg);background:#fff;box-shadow:inset 0 0 0 .2rem var(--sea),0 .2rem 0 rgba(0,0,0,.15);font-weight:900;text-align:center;line-height:1.1;font-size:min(.95rem,3.6vw)}
+.mc .fb2 .em{font-size:min(2.3rem,9vw)}
+.mc.got .fb2{box-shadow:inset 0 0 0 .25rem var(--green);background:#e2f5ea}
+
+/* ===== big cards (fact, sack, chat) ===== */
+.bigcard{position:relative;border-radius:1.4rem;padding:1.3rem 1rem;text-align:center;color:#fff;margin:.7rem 0;box-shadow:0 .4rem 0 rgba(0,0,0,.2),0 0 0 .3rem #fff;overflow:hidden}
+.bigcard .bce{font-size:3rem;line-height:1}
+.bigcard .bct{font-size:min(1.6rem,7.5vw);font-weight:900;line-height:1.2;margin:.4rem 0}
+.bigcard .bcs{background:rgba(255,255,255,.2);border-radius:.8rem;padding:.35rem .6rem;display:inline-block;font-weight:700}
+.bigcard::after{content:"";position:absolute;inset:auto -10% -2.2rem -10%;height:3.4rem;border-radius:50%;background:rgba(255,255,255,.14)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.tf button{min-height:4.2rem;font-size:1.3rem}
+.flipin{animation:flipin .5s ease}
+@keyframes flipin{0%{transform:rotateY(80deg) scale(.9);opacity:.2}100%{transform:none;opacity:1}}
+
+/* ===== chat ===== */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(12rem,100%),1fr));gap:.5rem}
+.grp{background:#fff;border-radius:1rem;padding:.45rem .55rem;box-shadow:0 0 0 3px var(--sea),0 .2rem 0 rgba(0,0,0,.12)}
+.grp b{color:var(--sea-d)}
+.grp .gn{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.3rem}
+.grp .gn span{border-radius:2rem;padding:.05rem .5rem;font-weight:900;font-size:.85rem;color:#fff}
+.speaker{display:inline-block;background:#fff;color:var(--ink);border-radius:2rem;padding:.2rem .9rem;font-weight:900;margin-top:.4rem;box-shadow:0 0 0 .2rem var(--gold)}
+
+/* ===== scores ===== */
+.lane{position:relative;height:3.6rem;border-radius:1rem;margin:.45rem 0;overflow:hidden;
+  background:linear-gradient(180deg,#5fd0e6,#14a3c7);box-shadow:inset 0 -.5rem 0 rgba(255,255,255,.35)}
+.lane::after{content:"🏁";position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-size:1.4rem}
+.lane .rider{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.3rem;transition:left 1s ease;white-space:nowrap}
+.lane .rider span{font-size:1.8rem}
+.lane .rider b{background:#fff;border-radius:2rem;padding:.05rem .5rem;font-size:.8rem;box-shadow:0 0 0 .15rem var(--tc)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.4rem;margin:.6rem 0}
+.pod{text-align:center;border-radius:.8rem .8rem 0 0;color:#3a2700;padding:.3rem .3rem;width:30%;font-weight:900}
+.pod .pe{font-size:1.8rem}
+
+/* ===== pub quiz (chalkboard) ===== */
+.chalk{margin:.5rem 0;border-radius:1rem;padding:.7rem;background:linear-gradient(135deg,#8d5a2b,#5d3a1a);box-shadow:0 .35rem 0 rgba(0,0,0,.25),inset 0 0 0 .2rem #c08a52}
+.chalkin{border-radius:.6rem;padding:.9rem .8rem;min-height:18rem;color:#f4f1e6;
+  background:radial-gradient(circle at 30% 20%,#2f5e47,#1d3d2e 70%);box-shadow:inset 0 0 2rem rgba(0,0,0,.45);font-family:"Segoe Print","Comic Sans MS","Chalkboard SE","Bradley Hand",Carlito,Calibri,cursive}
+.pqtitle{text-align:center;font-size:min(1.9rem,8vw);font-weight:900;color:#ffe9a8;text-shadow:0 0 .4rem rgba(255,233,168,.35)}
+.pqsub{text-align:center;opacity:.85;margin-bottom:.6rem}
+.pqhow{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);border-radius:.8rem;padding:.5rem .7rem;margin:.4rem 0 .7rem;font-size:.9rem}
+.pqrounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr));gap:.5rem}
+.pqr{display:flex;flex-direction:column;align-items:center;gap:.1rem;border:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);color:#f4f1e6;border-radius:1rem;padding:.6rem .4rem;min-height:6.5rem;font-family:inherit;position:relative}
+.pqr .pqre{font-size:1.8rem}.pqr b{color:#ffe9a8}.pqr span{font-size:.85rem;text-align:center}
+.pqr small{position:absolute;top:.3rem;right:.4rem;background:#7ee0a4;color:#0b4d27;border-radius:2rem;padding:0 .45rem;font-weight:900;font-family:Calibri,Carlito,sans-serif}
+.pqr.done{border-color:#7ee0a4}
+.pqround{display:inline-block;background:#ffe9a8;color:#3a2700;border-radius:2rem;padding:.1rem .8rem;font-weight:900;font-family:Calibri,Carlito,sans-serif}
+.pqnum{margin:.5rem 0 .2rem;opacity:.85;font-weight:700}
+.pqq{font-size:min(1.6rem,7.5vw);font-weight:900;line-height:1.25;margin:.2rem 0 .7rem}
+.pqq.emo{font-size:min(3rem,14vw);text-align:center;letter-spacing:.1rem}
+.pqopts{display:grid;gap:.45rem}
+.pqo{display:flex;align-items:center;gap:.6rem;text-align:left;border:3px solid rgba(255,255,255,.6);background:rgba(255,255,255,.07);color:#fff;border-radius:.9rem;padding:.45rem .6rem;min-height:3rem;font-family:inherit;font-size:1.05rem;font-weight:700}
+.pqo span{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:#ffe9a8;color:#3a2700;font-weight:900;font-family:Calibri,Carlito,sans-serif}
+.pqo.no{opacity:.4;text-decoration:line-through}.pqo.yes{border-color:#7ee0a4;background:rgba(126,224,164,.2)}
+.pqfb{margin-top:.6rem;background:rgba(126,224,164,.2);border:2px solid #7ee0a4;border-radius:.7rem;padding:.4rem .6rem;font-weight:900}
+.pqfb.bad{background:rgba(255,120,120,.15);border-color:#ff9a9a}
+.pqlist{display:grid;gap:.3rem}
+.pqwrite{display:inline-block;margin-top:.3rem;border:2px dashed rgba(255,255,255,.45);border-radius:2rem;padding:.2rem .8rem;font-weight:700;opacity:.9}
+.pqans{font-size:min(1.8rem,8vw);font-weight:900;color:#ffe9a8;text-align:center;border:3px solid #ffe9a8;border-radius:1rem;padding:.4rem .6rem;margin:.3rem 0 .6rem;animation:pop .5s ease}
+.pqmark{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.pqmark .pqo{justify-content:center}
+.pqa{display:flex;align-items:center;gap:.5rem;border-bottom:1px dashed rgba(255,255,255,.25);padding:.25rem 0}
+.pqa b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);font-family:Calibri,Carlito,sans-serif}
+.pqaq{flex:1;min-width:0;font-size:.85rem;opacity:.85;overflow-wrap:break-word}
+.pqal{flex:none;max-width:45%;text-align:right;font-weight:900;color:#ffe9a8}
+.pqa.show .pqal{animation:pop .5s ease}
+.pqscore{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.5rem}
+.pqs{background:rgba(255,255,255,.08);border:3px solid var(--tc);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center}
+.pqstep{display:flex;align-items:center;gap:.6rem}
+.pqstep button{width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#ffe9a8;color:#3a2700;font-weight:900;font-size:1.3rem}
+.pqstep span{font-size:1.8rem;font-weight:900;min-width:2.2rem}
+/* ===== karaoke ===== */
+.karaoke{background:linear-gradient(180deg,#14213d,#1d3557);border-radius:1.2rem;padding:.9rem .8rem;margin:.6rem 0;box-shadow:0 0 0 .3rem var(--kc),0 .35rem 0 rgba(0,0,0,.25);text-align:center}
+.ktitle{color:var(--gold);font-weight:900;font-size:1.2rem;margin-bottom:.4rem}
+.kline{color:#e8ecf8;font-size:min(1.35rem,6.4vw);font-weight:700;padding:.25rem .4rem;border-radius:.6rem;transition:all .25s;line-height:1.3}
+.kline.now{background:var(--gold);color:#3a2700;transform:scale(1.04);box-shadow:0 0 1rem rgba(255,201,60,.6)}
+.kline.blank{color:#ffd1dc;border:2px dashed rgba(255,255,255,.35);margin:.2rem 0}
+.kline.blank.cur{border-color:var(--gold);background:rgba(255,201,60,.15);animation:glowb2 1.5s infinite}
+@keyframes glowb2{50%{box-shadow:0 0 .8rem rgba(255,201,60,.6)}}
+.kline.fill{color:#7ee0a4;animation:pop .5s ease}
+.kwords{display:flex;flex-wrap:wrap;gap:.35rem}
+.kwords span{background:#fff7dd;border-radius:.6rem;padding:.15rem .5rem;font-size:.85rem;box-shadow:0 0 0 2px #f0e3cc}
+.ncls .chip{min-width:2.6rem;padding:.2rem .5rem}
+.nm.rm{border-color:var(--red);color:var(--red-d);background:#fff0f1}
+input.oneline{width:100%;font:inherit;font-size:1rem;border:3px solid var(--line);border-radius:.8rem;padding:.4rem .6rem;min-height:2.6rem}
+.tlink{border:2px dashed var(--line);background:#fff;border-radius:.8rem;min-height:2.6rem;padding:.1rem .6rem;font-weight:900;font-size:.8rem}
+.spellbox{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.6rem 0}
+.sl{width:min(2.6rem,9vw);height:min(3rem,10vw);border-radius:.5rem;background:rgba(255,255,255,.25);border-bottom:.25rem solid #fff;display:grid;place-items:center;font-size:min(1.8rem,7vw);font-weight:900;text-transform:uppercase}
+.sl.show{background:#fff;color:#7a4a00;animation:pop .4s ease}
+/* toast */
+.toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;border-radius:2rem;padding:.4rem 1rem;font-weight:900;box-shadow:0 0 0 .2rem var(--gold);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;gap:.4rem;padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,#e7b877,#f6d6a8);box-shadow:0 -.2rem .5rem rgba(0,0,0,.15)}
+.bar:empty{display:none}
+.bar .btn{flex:1;min-height:2.8rem}
+.wave{position:fixed;left:0;right:0;bottom:0;height:3rem;z-index:0;pointer-events:none;opacity:.5}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.spark{position:fixed;pointer-events:none;z-index:0;color:#fff;opacity:.8;animation:rise linear infinite;font-size:.8rem}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(-110vh) rotate(260deg);opacity:0}}
+.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.hero .htxt{position:static;max-width:none;margin:0;border-radius:0;box-shadow:none}.hero .surfer{bottom:auto;top:45%}}
+@media (max-width:520px){.brand small{display:none}.mem{grid-template-columns:repeat(4,minmax(0,1fr))}.board{gap:.22rem}.bh{font-size:.58rem}.bt{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🎅🏄</span><div><b class="disp">Christmas Down Under</b><small>GAMES FOR THE CLASS</small></div></div>
+  <button class="tb" id="tbHome"><span>🏠</span>Games</button>
+  <button class="tb" id="tbScore"><span>🏆</span>Scores</button>
+  <button class="tb" id="tbTimer"><span>⏱</span>Timer</button>
+  <button class="tb" id="tbSize"><span>🔠</span>Size</button>
+  <button class="tb" id="tbFull" hidden><span>⛶</span>Full</button>
+</header>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main id="app"></main>
+<nav class="bar" id="bar"></nav>
+<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0Z" fill="#00a6a6"/></svg>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+"use strict";
+/* =====================================================================
+   DATA (written for EAL Level 2, Christmas in Australia)
+   ===================================================================== */
+var KEY="xmas_down_under_games_v1";
+var SIZES=[24,30,36];
+var CLASS_COL=[["#1565c0","#e3eefb"],["#ef6c00","#fff1e3"],["#8e24aa","#f6e8fb"],["#00897b","#e0f4f1"],["#c2185b","#fde7f0"],["#6d4c41","#f3ebe7"],["#3949ab","#e8eaf8"],["#558b2f","#edf5e4"],["#e53935","#fdeaea"],["#0097a7","#e0f5f7"]];
+var CLASS_DEF=["My class","Visiting class","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
+var TEAM_COL=["#d62839","#1f7a4d","#1565c0","#e09f00","#8e6bd8","#00a6a6","#c2185b","#6d4c41","#3949ab","#558b2f"];
+var TEAM_EMO=["🦘","🏄","🍤","🌞","🎁","🐨","🎄","⭐","🏏","🍉"];
+var NAME_POOL=["Surfing Santas","Pav Pals","Kanga Crew","Beach Baubles","Jingle Joeys","Snag Sizzlers","Cricket Crackers","Jacaranda Jammers","Gum Tree Gang","White Boomers","Sandy Claws","Tinsel Thongs","Sunny Elves","Koala Carollers"];
+
+/* 1. Christmas Chat questions: p = plans, l = last time, m = me and Christmas */
+var CHAT={
+ p:{label:"My plans",emo:"🗓️",col:"#1f7a4d",items:[
+  ["What are you going to eat on Christmas Day?","I'm going to eat ..."],
+  ["Who are you going to see in the holidays?","I'm going to see ..."],
+  ["Where will you go on Boxing Day?","I'll go to ..."],
+  ["Are you going to go to the beach this summer? Which beach?","Yes, I'm going to go to ..."],
+  ["What are you going to wear on Christmas Day?","I'm going to wear ..."],
+  ["Will you put up a Christmas tree this year?","Yes, I will. / No, I won't."],
+  ["What present are you going to buy for someone special?","I'm going to buy ..."],
+  ["Where are you going to watch the fireworks on New Year's Eve?","I'm going to watch them at ..."],
+  ["What are you going to cook for a summer party?","I'm going to cook ..."],
+  ["What time will you get up on Christmas morning?","I'll get up at ..."],
+  ["What will you do on the first day of the holidays?","I'll ..."],
+  ["What new thing are you going to try this summer?","I'm going to try ..."],
+  ["Are you going to sing a Christmas song this year? Which one?","I'm going to sing ..."],
+  ["Will you go to a Kris Kringle? What will you buy?","I'll buy ..."]]},
+ l:{label:"Last time",emo:"⏮️",col:"#d62839",items:[
+  ["What did you eat last Christmas?","I ate ..."],
+  ["Who did you see last Christmas?","I saw ..."],
+  ["What was your best present when you were a child?","My best present was ..."],
+  ["Where did you go last summer?","I went to ..."],
+  ["What did you do on New Year's Eve last year?","I ..."],
+  ["Did you see any Christmas lights last year? Where?","Yes, I saw them at ..."],
+  ["What was the weather like last Christmas?","It was ..."],
+  ["What did you do on your last holiday?","I ..."],
+  ["What did you do at the end of the year in your home country?","We ..."],
+  ["What did you buy at the shops last December?","I bought ..."],
+  ["What was your favourite holiday? Why?","My favourite holiday was ... because ..."],
+  ["Did you take a photo last Christmas? What was in it?","Yes, I took a photo of ..."],
+  ["What did you do on Boxing Day last year?","I ..."],
+  ["Did you sing or dance at a party last year?","Yes, I ... / No, I ..."]]},
+ m:{label:"Christmas and me",emo:"🌟",col:"#8e6bd8",items:[
+  ["Do you like Christmas in summer or winter better? Why?","I like ... because ..."],
+  ["What is your favourite Christmas food?","My favourite is ..."],
+  ["What is the best thing about the summer holidays?","The best thing is ..."],
+  ["Have you ever eaten pavlova? Did you like it?","Yes, I have. / No, I haven't."],
+  ["Have you ever seen Santa at the shops?","Yes, I have. / No, I haven't."],
+  ["What is a big festival in your home country? What do people do?","In my country, people ..."],
+  ["What colour are your favourite decorations?","I like ... decorations."],
+  ["Do you like hot food or cold food at Christmas?","I like ... food."],
+  ["Have you ever swum at the beach on Christmas Day?","Yes, I have. / Not yet!"],
+  ["What is your favourite Christmas song?","My favourite song is ..."],
+  ["What do you like to do on a very hot day?","I like to ..."],
+  ["Have you ever played cricket? Did you like it?","Yes, I have. / No, I haven't."],
+  ["Santa needs a holiday! Where should he go?","He should go to ..."],
+  ["What makes you happy at Christmas time?","... makes me happy."]]}
+};
+
+/* 2. Bush Blockbusters clues [letters, clue, answer] */
+var BB=[
+ ["P","A soft white cake with cream and fruit on top.","pavlova"],
+ ["BD","The day after Christmas Day.","Boxing Day"],
+ ["B","A shiny ball you hang on a Christmas tree.","bauble"],
+ ["BBQ","Aussies cook sausages on this outside.","barbecue (BBQ)"],
+ ["CE","The day before Christmas Day.","Christmas Eve"],
+ ["CB","A Sydney plant. Its little flowers turn red at Christmas.","Christmas Bush"],
+ ["CBC","A concert where people sing and hold candles.","Carols by Candlelight"],
+ ["K","An Aussie animal. Six of them can pull Santa's sleigh!","kangaroo"],
+ ["S","A big sock for Santa's presents.","stocking"],
+ ["SC","He wears red and white and brings presents.","Santa Claus"],
+ ["T","Long and shiny. You wrap it around the tree.","tinsel"],
+ ["W","A green circle of leaves. You hang it on a door.","wreath"],
+ ["J","A tree with purple flowers in November and December.","jacaranda"],
+ ["GT","Koalas eat the leaves of this Aussie tree.","gum tree"],
+ ["DU","A fun name for Australia.","Down Under"],
+ ["SS","Put this on your skin at the beach. It stops sunburn.","sunscreen"],
+ ["C","A sport with a bat and a ball. A big match starts on Boxing Day.","cricket"],
+ ["PR","Seafood. Many Aussies eat it cold at Christmas.","prawns"],
+ ["KK","You buy a present for one secret person.","Kris Kringle"],
+ ["NYE","The night of 31 December.","New Year's Eve"],
+ ["F","Bright colours in the sky at midnight on 31 December.","fireworks"],
+ ["SY","A famous boat race goes from this city to Hobart.","Sydney"],
+ ["L","Children write these to Santa.","letters"],
+ ["WP","Colourful paper. You cover presents with it.","wrapping paper"],
+ ["SM","Kids build this on the beach. It is not a snowman!","sandman"]
+];
+
+/* 3. Quiz board [category] -> 5 questions [q, right, wrong1, wrong2, why] ; right answer first */
+var QCATS=[
+ {t:"Aussie Santa",e:"🦘",q:[
+  ["What does Santa often wear in Australia?","shorts and a T-shirt","a thick coat","a snow suit","It is very hot, so Santa wears cool clothes."],
+  ["What animals can pull Santa's sleigh in Australia?","six white kangaroos","six koalas","six emus","The kangaroos have a nickname: the white boomers."],
+  ["What do children often leave out for the reindeer?","carrots","chips","ice cream","Carrots for the reindeer. Some families leave cake for Santa."],
+  ["Most Aussie homes have no chimney. How does Santa get in?","with a magic key or a window","through the garage","down a tree","Some families say Santa has a magic key."],
+  ["What does Santa wear on his head in the sun?","a hat and sunglasses","a scarf","earmuffs","Slip, slop, slap! Santa wears a hat too."]]},
+ {t:"Christmas food",e:"🍤",q:[
+  ["Pavlova is a ...","soft meringue cake","hot soup","meat pie","Pavlova has cream and fresh fruit on top."],
+  ["Which seafood do many Aussies eat at Christmas?","prawns","fish fingers","sushi","Many people eat cold prawns."],
+  ["Why do many people eat cold food or have a barbecue?","because it is very hot","because shops are closed","because it is cheap","Christmas is in summer here."],
+  ["Fruit juice and soft drink together make a ...","fruit punch","hot chocolate","coffee","Fruit punch is cold and fresh."],
+  ["Which is a sweet Christmas food?","trifle","gravy","coleslaw","Trifle, pavlova and lamingtons are sweet."]]},
+ {t:"Summer fun",e:"🏖️",q:[
+  ["In Australia, Christmas is in ...","summer","winter","spring","Australia is in the south of the world."],
+  ["Kids build this on the beach at Christmas.","a sandman","a snowman","an igloo","No snow, so they build a sandman!"],
+  ["Where do some families stay in the summer holidays?","at camp sites","at ski resorts","at ice rinks","Many families go camping."],
+  ["Why do many Aussies have a plastic tree?","a real tree can die in the heat","plastic trees are free","no trees grow here","A plastic tree stays green."],
+  ["What can make Christmas dangerous in Australia?","bushfires","snowstorms","icy roads","Hot, dry weather can start bushfires."]]},
+ {t:"Decorations",e:"🎄",q:[
+  ["At Christmas, Christmas Bush flowers turn ...","red","blue","black","The little flowers go from cream to red."],
+  ["At Carols by Candlelight, people sing and hold ...","candles","umbrellas","flags","It is a big night concert."],
+  ["Neighbours sometimes have a competition for the best ...","Christmas lights","cars","dogs","People walk at night to see the lights."],
+  ["Which Aussie animals are on some decorations?","koalas and kangaroos","lions and tigers","polar bears","Some baubles show Aussie wildlife."],
+  ["When do some people start to decorate?","on 1 December","on 26 December","in July","Some houses look Christmassy all month."]]},
+ {t:"Boxing Day and more",e:"🏏",q:[
+  ["Boxing Day is on ...","26 December","24 December","1 January","It is the day after Christmas Day."],
+  ["Which sport starts on Boxing Day?","test cricket","ice hockey","skiing","A big cricket match starts in Melbourne."],
+  ["A famous boat race goes from Sydney to ...","Hobart","Perth","Darwin","It finishes in Hobart, Tasmania."],
+  ["In a Kris Kringle, you give a present to ...","one person","everyone","only your boss","You pick one secret name."],
+  ["Christmas Day and Boxing Day are ...","public holidays","school days","work days","Most schools and many shops are closed."]]}
+];
+var QPOS="BACABAABBCBBCCACCAABBCCAC"; /* row by row (100s, then 200s ...) */
+
+/* 4. Word search words */
+var WORDS=["PAVLOVA","PRAWNS","BEACH","SANTA","TINSEL","PRESENT","CAROLS","CRICKET","SUMMER","BAUBLE","STOCKING","LIGHTS","SANDMAN","KANGAROO","WREATH","SURF","HOLIDAY","REINDEER","MANGO","STAR"];
+
+/* 5. Memory pairs [emoji, word] */
+var PAIRS=[["🦘","kangaroo"],["🍤","prawns"],["🍰","pavlova"],["🏏","cricket"],["🏖️","beach"],["⛵","boat race"],["🕯️","candle"],["🎁","present"],
+ ["🧦","stocking"],["🎆","fireworks"],["🧴","sunscreen"],["🏄","surfboard"],["🌳","gum tree"],["🔔","bell"],["⭐","star"],["🐨","koala"],
+ ["🎄","Christmas tree"],["🎅","Santa"],["🦌","reindeer"],["🍉","watermelon"],["🥭","mango"],["🎶","carol"],["🩴","thongs"],["🕶️","sunglasses"]];
+
+/* 6. Fact or Fake [statement, true?, why] */
+var FACTS=[
+ ["It often snows in Sydney at Christmas.",false,"No snow here! It is summer and often very hot."],
+ ["Christmas in Australia is in summer.",true,"Australia is in the southern half of the world."],
+ ["Some children build a sandman on the beach.",true,"A sandman is like a snowman, but made of sand."],
+ ["Boxing Day is the day before Christmas Day.",false,"The day before is Christmas Eve. Boxing Day is 26 December."],
+ ["Many families have a barbecue for Christmas lunch.",true,"It is hot, so lots of people cook outside."],
+ ["Santa sometimes uses six white kangaroos.",true,"In Aussie stories, they are called the white boomers."],
+ ["Most Australian homes have a fireplace.",false,"Very few homes have one. Stockings go somewhere else!"],
+ ["Pavlova is a kind of meat pie.",false,"Pavlova is a soft meringue cake with cream and fruit."],
+ ["Christmas Day and Boxing Day are public holidays.",true,"Schools and many shops are closed."],
+ ["In a Kris Kringle, you buy a present for everyone.",false,"You buy a present for one secret person."],
+ ["Jacaranda trees have yellow flowers.",false,"Jacaranda flowers are purple. You see them in November."],
+ ["Many Australians have a plastic Christmas tree.",true,"A real tree can die in the heat."],
+ ["A boat race from Sydney to Hobart starts on Boxing Day.",true,"Big crowds watch the boats leave Sydney Harbour."],
+ ["At Carols by Candlelight, people hold torches.",false,"They hold candles and sing Christmas songs."],
+ ["Most shops are open on Christmas Day.",false,"Many shops and all schools are closed. It is a public holiday."],
+ ["Christmas Bush flowers turn red at Christmas.",true,"The small flowers change from cream to red."],
+ ["Santa wears a thick red coat in the Aussie sun.",false,"In Australia, Santa often wears shorts and a T-shirt."],
+ ["New Year's Eve is on 1 January.",false,"New Year's Eve is 31 December. New Year's Day is 1 January."],
+ ["Koalas eat leaves from gum trees.",true,"Gum trees are also called eucalyptus trees."],
+ ["Many people go to the beach on Boxing Day.",true,"It is summer, so the beach is very busy."],
+ ["Thongs are warm winter boots.",false,"Thongs are summer shoes. Some people call them flip-flops."],
+ ["Lamingtons have chocolate and coconut on them.",true,"A lamington is a small Aussie sponge cake."]
+];
+var FFPLAN="FTTFTTFFTFFTTFFTFFTTFT";
+
+/* 7. Fix the Question [before gap, after gap, right, wrong1, wrong2, answer starter] */
+var QB=[
+ ["","are you going to do on Christmas Day?","What","Did","Who","I'm going to ..."],
+ ["","you go to the beach last summer?","Did","Are","What","Yes, I did. / No, I didn't."],
+ ["","is your favourite Christmas food?","What","Who","Do","My favourite is ..."],
+ ["","are you going to spend Christmas with?","Who","When","Did","I'm going to spend it with ..."],
+ ["","you going to make a Christmas card?","Are","Do","Did","Yes, I am. / No, I'm not."],
+ ["","do you open presents, in the morning or at night?","When","Who","Does","We open them ..."],
+ ["","your family put up a Christmas tree?","Does","Are","Is","Yes, it does. / No, it doesn't."],
+ ["","did you get for Christmas last year?","What","Where","Who","I got ..."],
+ ["","you like hot or cold food at Christmas?","Do","Are","Does","I like ..."],
+ ["","will you go on Boxing Day?","Where","Who","Did","I'll go to ..."],
+ ["","you ever eaten pavlova?","Have","Did","Are","Yes, I have. / No, I haven't."],
+ ["","is the weather like at Christmas here?","What","How","Are","It's ..."],
+ ["","did you do last Christmas?","What","Who","Are","I ..."],
+ ["","you going to the beach on Boxing Day?","Are","Do","Did","Yes, I am. / No, I'm not."],
+ ["","is your favourite Christmas song?","What","Who","Does","My favourite song is ..."],
+ ["","did you see on New Year's Eve?","What","Are","Does","I saw ..."],
+ ["","do you usually eat on Christmas Day?","What","Who","Are","I usually eat ..."],
+ ["","you sing Christmas songs last year?","Did","Are","Do","Yes, I did. / No, I didn't."],
+ ["","will you call on Christmas Day?","Who","Are","Did","I'll call ..."],
+ ["","does your family open presents?","When","Who","Is","We open them ..."],
+ ["","you like pavlova?","Do","Does","Are","Yes, I do. / No, I don't."]
+];
+var QBPOS="CBABCCABAACBCACBBAACB";
+
+/* 8. Santa's Sack words [word, emoji] and challenge types */
+var SACK_WORDS=[["beach","🏖️"],["pavlova","🍰"],["prawns","🍤"],["barbecue","🍖"],["cricket","🏏"],["kangaroo","🦘"],["present","🎁"],["stocking","🧦"],
+ ["Santa","🎅"],["tree","🎄"],["lights","💡"],["song","🎵"],["card","💌"],["star","⭐"],["chocolate","🍫"],["cake","🎂"],["holiday","✈️"],
+ ["fireworks","🎆"],["family","👨‍👩‍👧"],["sunscreen","🧴"],["party","🎉"],["summer","☀️"],["December","📅"],["swimming","🏊"],["dinner","🍽️"]];
+var SACK_TYPES=[
+ {k:"say",e:"🗣️",t:"Say a sentence",d:"Make a sentence with this word.",col:"#1f7a4d"},
+ {k:"last",e:"⏮️",t:"Last Christmas",d:"Say a sentence about last Christmas with this word.",col:"#d62839"},
+ {k:"plan",e:"🗓️",t:"My plan",d:"Say a sentence with going to and this word.",col:"#00a6a6"},
+ {k:"spell",e:"🔤",t:"Spell it",d:"Listen to the word. Spell it out loud. One letter each!",col:"#e09f00"},
+ {k:"three",e:"3️⃣",t:"Name three",d:"",col:"#1565c0"}];
+var THREES=["Name 3 Christmas foods.","Name 3 things you take to the beach.","Name 3 Christmas decorations.","Name 3 Aussie animals.","Name 3 things you do in summer.","Name 3 presents you would like.","Name 3 Christmas colours.","Name 3 things you see at a party.","Name 3 fruits you eat in summer.","Name 3 things you wear at the beach.","Name 3 things in a kitchen.","Name 3 Christmas songs.","Name 3 places to go in the holidays.","Name 3 things you see in the sky.","Name 3 cold drinks.","Name 3 sports.","Name 3 things that are red.","Name 3 things that are green.","Name 3 things you do on Christmas Day.","Name 3 things you put in a stocking."];
+
+/* =====================================================================
+   STATE + STORAGE
+   ===================================================================== */
+function storageOK(){try{localStorage.setItem("__t","1");localStorage.removeItem("__t");return true;}catch(e){return false;}}
+var CAN=storageOK();
+function fresh(){return {size:0,nClasses:2,mingle:true,classes:CLASS_DEF.map(function(n){return {name:n,names:[],away:[]};}),
+  solo:false,nTeams:4,teams:[0,1,2,3,4,5,6,7,8,9].map(function(i){return {name:"",members:[],score:0};}),turn:0,
+  quiz:null,bb:null,ws:null,mem:null,ff:null,qb:null,sack:null,pub:null,carol:null,chat:{size:3,groups:[],cat:"x",q:null,used:{}},timer:{secs:120,end:null,left:null,up:false}};}
+var S=load();
+function load(){if(!CAN)return fresh();try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.classes){var f=fresh();for(var k in f)if(!(k in s))s[k]=f[k];
+  while(s.classes.length<10)s.classes.push({name:CLASS_DEF[s.classes.length],names:[],away:[]});while(s.teams.length<10)s.teams.push({name:"",members:[],score:0});return s;}}catch(e){}return fresh();}
+function save(){if(!CAN)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+window.addEventListener("pagehide",save);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")save();});
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+var A=document.getElementById("app"),BAR=document.getElementById("bar"),MOD=document.getElementById("modal"),MB=document.getElementById("mbox");
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function $(id){return document.getElementById(id);}
+function on(id,fn){var e=$(id);if(e)e.onclick=fn;}
+var toastT;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on");},1800);}
+function placeOpts(opts,posLetter){/* opts[0] is right. Returns array of {t,right} with right at given position */
+  var p="ABC".indexOf(posLetter);var rest=opts.slice(1);var out=rest.map(function(t){return {t:t,right:false};});out.splice(p,0,{t:opts[0],right:true});return out;}
+function teamsList(){var n=S.solo?1:S.nTeams;var out=[];for(var i=0;i<n;i++)out.push(i);return out;}
+function tName(i){if(S.solo)return "Me";var t=S.teams[i];return (t.name&&t.name.trim())||("Team "+(i+1));}
+function addPts(i,p){S.teams[i].score=Math.max(0,(S.teams[i].score||0)+p);save();}
+function nextTurn(){var L=teamsList();S.turn=(S.turn+1)%L.length;save();}
+function presentNames(){var out=[];for(var c=0;c<S.nClasses;c++){var cl=S.classes[c];cl.names.forEach(function(n){if(cl.away.indexOf(n)<0)out.push({n:n,c:c});});}return out;}
+
+/* score strip used by team games */
+function stripHTML(showTurn){
+  var h='<div class="strip">';
+  teamsList().forEach(function(i){
+    h+='<div class="ts'+(showTurn&&!S.solo&&S.turn===i?' turn':'')+'" style="--tc:'+TEAM_COL[i]+'"><span>'+(S.solo?'🙋':TEAM_EMO[i])+'</span><span class="tn">'+esc(tName(i))+'</span>'+
+      '<button class="adj" data-adj="'+i+'" data-v="-100" aria-label="Take 100 points">−</button><span class="tp" id="tp'+i+'">'+(S.teams[i].score||0)+'</span><button class="adj" data-adj="'+i+'" data-v="100" aria-label="Give 100 points">+</button></div>';
+  });
+  return h+'<button class="tlink" data-goteams="1">🦘 Teams</button></div>';
+}
+function bindStrip(){A.querySelectorAll("[data-goteams]").forEach(function(b){b.onclick=function(){go("teams");};});A.querySelectorAll("[data-adj]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-adj");addPts(i,+b.getAttribute("data-v"));var e=$("tp"+i);if(e){e.textContent=S.teams[i].score;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");}};});}
+/* team picker inside modals: "Who got it?" */
+function whoHTML(label,pts){
+  var h='<p style="font-weight:900;margin:.6rem 0 .2rem">'+label+'</p><div class="row">';
+  teamsList().forEach(function(i){h+='<button class="btn" style="background:'+TEAM_COL[i]+';color:#fff" data-who="'+i+'">'+(S.solo?'🙋':TEAM_EMO[i])+' '+esc(tName(i))+(pts?' +'+pts:'')+'</button>';});
+  return h+'</div>';
+}
+
+/* modal */
+function openModal(html){MB.innerHTML='<button class="mclose" id="mclose" aria-label="Close">✕</button>'+html;MOD.hidden=false;on("mclose",closeModal);MB.scrollTop=0;guard();}
+function closeModal(){MOD.hidden=true;MB.innerHTML="";if(onModalClose){var f=onModalClose;onModalClose=null;f();}}
+var onModalClose=null;
+MOD.addEventListener("click",function(e){if(e.target===MOD)closeModal();});
+
+/* double tap guard: ignore taps for 350 ms after the screen changes */
+var guardUntil=0;function guard(){guardUntil=Date.now()+350;}
+document.addEventListener("click",function(e){if(Date.now()<guardUntil&&e.target.closest&&e.target.closest("button")){e.stopPropagation();e.preventDefault();}},true);
+/* a fast second tap on a "next" or "show" button must not skip ahead */
+var NAV_IDS=" pqNext pqPrev pqRev pqAll pqShow pqToScore pqAdd pqMenu pqYes pqNo ffNext ffShow ffAgain qbNext qbAgain nextRound nextSack openSack newQ pickSp showSp bbShow bbAns bbNew qDone qSkip qzNew memNew wsNew mkG mkTeams mkClassTeams toSing toGames ";
+var lastNav=0;
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+  var nav=(b.id&&NAV_IDS.indexOf(" "+b.id+" ")>-1)||(b.closest("#bar")&&b.id!=="pqT"&&b.id!=="ffT");
+  if(!nav)return;var now=Date.now();
+  if(now-lastNav<330){e.stopPropagation();e.preventDefault();return;}lastNav=now;},true);
+document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
+var lastTouch=0;document.addEventListener("touchend",function(e){var now=Date.now();var t=e.target;var live=t.closest&&t.closest("button,a,input,textarea,label,select");
+  if(now-lastTouch<350&&!live)e.preventDefault();lastTouch=now;},{passive:false});
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+var cur="home";
+function go(s){cur=s;guard();if(!S.solo&&S.teamMode==="class"&&S.nClasses>=2)makeClassTeams();else syncPeople();render();window.scrollTo(0,0);}
+function render(){
+  document.documentElement.style.setProperty("--fs",SIZES[S.size]+"px");
+  BAR.innerHTML="";
+  var f=SCREENS[cur]||SCREENS.home;f();
+  save();
+}
+$("tbHome").onclick=function(){go("home");};
+$("tbScore").onclick=function(){go("scores");};
+$("tbSize").onclick=function(){S.size=(S.size+1)%SIZES.length;render();};
+$("tbTimer").onclick=function(){openTimer();};
+(function(){var de=document.documentElement,b=$("tbFull");
+  if(!(de.requestFullscreen||de.webkitRequestFullscreen))return;b.hidden=false;
+  var fsOn=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement);};
+  var paint=function(){b.innerHTML=fsOn()?'<span>🗗</span>Exit':'<span>⛶</span>Full';};
+  b.onclick=function(){try{if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{var r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(function(){toast("Full screen does not work here.");});}}catch(e){toast("Full screen does not work here.");}};
+  document.addEventListener("fullscreenchange",paint);document.addEventListener("webkitfullscreenchange",paint);})();
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+var GAMES=[
+ {id:"chat",e:"💬",t:"Christmas Chat",d:"Mingle in mixed groups. Answer fun questions about Christmas.",m:"Groups",c:"#1f7a4d"},
+ {id:"bb",e:"🐝",t:"Bush Blockbusters",d:"Answer clues. Win hexagons. Make a path across the board.",m:"2 teams",c:"#d62839"},
+ {id:"quiz",e:"🦘",t:"Summer Santa Quiz",d:"Pick a box. Answer a question about Christmas in Australia.",m:"Teams or solo",c:"#e09f00"},
+ {id:"ws",e:"🔎",t:"Beach Word Search",d:"Find 20 Aussie Christmas words. Tap the first and last letter.",m:"Teams or solo",c:"#00a6a6"},
+ {id:"mem",e:"🃏",t:"Pairs on the Beach",d:"Turn over two cards. Match the picture and the word.",m:"Teams or solo",c:"#8e6bd8"},
+ {id:"ff",e:"👍",t:"Fact or Fake?",d:"True or false? Thongs up or thongs down!",m:"Teams or solo",c:"#1565c0"},
+ {id:"qb",e:"❓",t:"Fix the Question",d:"Choose the right question word. Then ask a classmate.",m:"Teams or solo",c:"#ef6c00"},
+ {id:"sack",e:"🎅",t:"Santa's Sack",d:"Take a card from the sack. Talk, listen and spell!",m:"Teams",c:"#9e1b2a"},
+ {id:"pub",e:"🧠",t:"The Arvo Pub Quiz",d:"6 rounds. 60 questions about Christmas and summer. Write your answers!",m:"Teams or solo",c:"#5d4037"},
+ {id:"carol",e:"🎤",t:"Carol Karaoke",d:"Find the missing line. Then sing the carol together!",m:"Teams or solo",c:"#c2185b"}
+];
+var HERO='<svg viewBox="0 0 800 330" aria-hidden="true"><defs>'+
+ '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f2"/><stop offset="1" stop-color="#bfeaff"/></linearGradient>'+
+ '<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8c4"/><stop offset="1" stop-color="#008a96"/></linearGradient>'+
+ '<radialGradient id="sun"><stop offset="0" stop-color="#fff4b0"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb000"/></radialGradient></defs>'+
+ '<rect width="800" height="330" fill="url(#sky)"/>'+
+ '<g opacity=".9"><circle cx="660" cy="80" r="58" fill="url(#sun)"/>'+
+ '<g stroke="#ffd23f" stroke-width="6" stroke-linecap="round" opacity=".7"><line x1="660" y1="6" x2="660" y2="-10"/><line x1="580" y1="80" x2="560" y2="80"/><line x1="603" y1="23" x2="590" y2="10"/><line x1="717" y1="137" x2="730" y2="150"/><line x1="603" y1="137" x2="590" y2="150"/></g>'+
+ '<path d="M612 52 Q660 -6 712 40 L700 58 Q660 34 622 66Z" fill="#d62839"/><circle cx="724" cy="30" r="12" fill="#fff"/><rect x="606" y="54" width="104" height="16" rx="8" fill="#fff" transform="rotate(-12 658 62)"/>'+
+ '<circle cx="642" cy="92" r="5" fill="#7a4a00"/><circle cx="676" cy="92" r="5" fill="#7a4a00"/><path d="M640 108 Q659 122 678 108" stroke="#7a4a00" stroke-width="4" fill="none" stroke-linecap="round"/></g>'+
+ '<path d="M0 205 Q100 190 200 205 T400 205 T600 205 T800 205 V260 H0Z" fill="url(#sea)"/>'+
+ '<path d="M0 214 Q50 206 100 214 T200 214 T300 214 T400 214 T500 214 T600 214 T700 214 T800 214" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>'+
+ '<path d="M0 250 Q200 232 400 248 T800 244 V330 H0Z" fill="#f6d6a8"/><path d="M0 268 Q220 254 420 270 T800 262 V330 H0Z" fill="#efc78f"/>'+
+ /* gum tree with baubles */
+ '<g transform="translate(290 30)">'+
+ '<path d="M118 300 Q124 230 112 168 L128 168 Q142 232 140 300Z" fill="#c9b8a0"/><path d="M120 200 Q96 186 84 160" stroke="#c9b8a0" stroke-width="8" fill="none"/>'+
+ '<g fill="#4d8a5a"><ellipse cx="120" cy="120" rx="70" ry="44"/><ellipse cx="74" cy="148" rx="40" ry="26"/><ellipse cx="168" cy="146" rx="44" ry="28"/><ellipse cx="124" cy="88" rx="44" ry="28"/></g>'+
+ '<g fill="#6aa877"><ellipse cx="102" cy="110" rx="30" ry="16"/><ellipse cx="150" cy="128" rx="24" ry="13"/></g>'+
+ '<path d="M64 134 Q120 160 182 132" stroke="#ffc93c" stroke-width="4" fill="none"/><path d="M84 100 Q124 120 166 96" stroke="#ffc93c" stroke-width="4" fill="none"/>'+
+ '<circle cx="82" cy="146" r="8" fill="#d62839"/><circle cx="120" cy="156" r="8" fill="#1565c0"/><circle cx="160" cy="142" r="8" fill="#ffc93c"/><circle cx="104" cy="112" r="7" fill="#8e6bd8"/><circle cx="146" cy="106" r="7" fill="#d62839"/>'+
+ '<polygon points="124,52 130,66 145,66 133,75 138,89 124,80 110,89 115,75 103,66 118,66" fill="#ffd23f" stroke="#fff" stroke-width="2"/>'+
+ '</g>'+
+ /* beach umbrella */
+ '<g transform="translate(-380 20)"><path d="M520 255 L534 170" stroke="#7a4a24" stroke-width="5"/><path d="M470 182 Q534 120 600 172Z" fill="#fff"/>'+
+ '<path d="M470 182 Q490 150 512 140 L522 174Z M546 136 Q576 146 600 172 L556 172Z" fill="#d62839"/></g>'+
+ /* surfboard */
+ '<g transform="translate(-130 18) rotate(-14 380 250)"><ellipse cx="380" cy="252" rx="62" ry="14" fill="#ffc93c" stroke="#fff" stroke-width="3"/><path d="M322 252 H438" stroke="#d62839" stroke-width="4"/></g>'+
+ /* kangaroo */
+ '<g transform="translate(680 236)" fill="#b86b2a"><ellipse cx="0" cy="10" rx="22" ry="30"/><ellipse cx="-4" cy="-24" rx="11" ry="14"/><path d="M-10 -36 L-14 -54 L-4 -40Z M2 -36 L4 -54 L10 -38Z"/>'+
+ '<path d="M14 26 Q60 34 76 14" stroke="#b86b2a" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="40" rx="18" ry="6"/>'+
+ '<path d="M-20 -40 Q-8 -66 12 -42Z" fill="#d62839"/><circle cx="14" cy="-46" r="5" fill="#fff"/><rect x="-22" y="-42" width="34" height="7" rx="3" fill="#fff"/><circle cx="-10" cy="-24" r="2.5" fill="#222"/></g>'+
+ /* presents */
+ '<g transform="translate(330 0)"><rect x="220" y="262" width="40" height="34" rx="4" fill="#d62839"/><rect x="236" y="262" width="8" height="34" fill="#ffc93c"/><rect x="220" y="274" width="40" height="7" fill="#ffc93c"/>'+
+ '<rect x="262" y="272" width="30" height="24" rx="3" fill="#1f7a4d"/><rect x="274" y="272" width="6" height="24" fill="#fff"/></g>'+
+ /* bunting */
+ '<path d="M440 4 Q620 40 800 4" stroke="#fff" stroke-width="2" fill="none"/>'+
+ (function(){var s="";var cols=["#d62839","#1f7a4d","#ffc93c","#fff","#00a6a6"];for(var i=0;i<9;i++){var x=460+i*40;var y=4+36*(1-Math.pow((x-620)/180,2));s+='<polygon points="'+(x-14)+','+y.toFixed(1)+' '+(x+14)+','+y.toFixed(1)+' '+x+','+(y+26).toFixed(1)+'" fill="'+cols[i%5]+'"/>';}return s;})()+
+ '</svg>';
+
+var SCREENS={};
+SCREENS.home=function(){
+  var np=presentNames().length;
+  var h='<section class="hero">'+HERO+'<div class="surfer" aria-hidden="true">🎅🏄</div><div class="htxt"><span class="tag">☀️ G\'DAY, CHRISTMAS!</span>'+
+    '<h1 class="disp">Christmas<br>Down Under</h1><p>10 fun games about Christmas in Australia. Play in teams or on your own.</p></div></section>';
+  h+='<div class="sec"><span class="num">1</span><h2 class="disp">Get ready (teacher)</h2></div><div class="steps">';
+  h+='<button class="step" id="goClasses"><span class="bub">👋</span><span><b>Who is here today?</b><small>'+(np?np+' students here':'Add class names')+' · '+S.nClasses+' class'+(S.nClasses>1?'es':'')+'</small></span></button>';
+  h+='<button class="step" id="goTeams"><span class="bub">🦘</span><span><b>Teams</b><small>'+(S.solo?'Just me':S.nTeams+' teams · '+({type:'typed names',mingle:'mingle classes',class:'one team per class'}[S.teamMode||'mingle']))+'</small></span></button>';
+  h+='<button class="step" id="goScores"><span class="bub">🏆</span><span><b>Christmas Cup</b><small>See the scores</small></span></button></div>';
+  h+='<div class="sec"><span class="num">2</span><h2 class="disp">Choose a game</h2></div><div class="games">';
+  GAMES.forEach(function(g,i){
+    h+='<button class="gtile" data-game="'+g.id+'"><div class="gtop" style="background:linear-gradient(135deg,'+g.c+','+g.c+'cc)"><span class="gnum">'+(i+1)+'</span><span class="bauble" style="--bc:'+g.c+'">'+g.e+'</span></div>'+
+       '<div class="gbody"><b class="disp">'+g.t+'</b><span>'+g.d+'</span><span class="gmode">'+g.m+'</span></div></button>';
+  });
+  h+='</div>';
+  if(!CAN)h+='<div class="note red">This browser cannot save. The games still work. Do not close the page.</div>';
+  A.innerHTML=h;
+  on("goClasses",function(){go("classes");});on("goTeams",function(){go("teams");});on("goScores",function(){go("scores");});
+  A.querySelectorAll("[data-game]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-game"));};});
+};
+
+/* =====================================================================
+   WHO IS HERE TODAY (1 to 4 classes)
+   ===================================================================== */
+var delArm=false,hideList=false,rmMode=false,lastRemoved=null;
+SCREENS.classes=function(){
+  var h='<div class="card leaf"><div class="row" style="justify-content:space-between"><h2 class="disp" style="font-size:1.2rem">👋 Who is here today?</h2>';
+  h+='<div class="row"><button class="btn '+(rmMode?'b-red':'b-white')+'" id="rmMode">'+(rmMode?'✓ Done removing':'➖ Remove a name')+'</button><button class="btn b-white" id="delNames">🗑️ '+(delArm?'Tap again to delete all':'Delete all names')+'</button><button class="btn b-white" id="hideL">'+(hideList?'Show list':'Hide list')+'</button></div></div>';
+  h+='<p class="sub" style="margin:.5rem 0 .2rem;font-weight:900">How many classes?</p><div class="row ncls">';
+  for(var n=1;n<=10;n++)h+='<button class="chip'+(S.nClasses===n?' on':'')+'" data-ncl="'+n+'">'+n+'</button>';
+  h+='</div>';
+  if(rmMode)h+='<div class="note red">Tap a name to remove it from the class (for example, a student who has left).</div>';
+  if(lastRemoved)h+='<div class="row" style="margin-top:.4rem"><button class="btn b-gold" id="undoRm">↩ Undo: bring back '+esc(lastRemoved.n)+'</button></div>';
+  h+='<div class="clsgrid">';
+  for(var c=0;c<S.nClasses;c++){
+    var cl=S.classes[c],here=cl.names.filter(function(x){return cl.away.indexOf(x)<0;}).length;
+    h+='<div class="cls" style="--cc:'+CLASS_COL[c][0]+';--ccl:'+CLASS_COL[c][1]+'"><div class="ch"><span class="dot"></span><b class="disp">'+esc(cl.name)+'</b><span class="here">'+here+' here</span><button class="edit" data-add="'+c+'" aria-label="Add a name">➕</button><button class="edit" data-edit="'+c+'">✏️ Edit</button></div>';
+    if(!hideList){
+      if(!cl.names.length)h+='<p class="sub" style="margin:.4rem 0 0">No names yet. Tap ✏️ Edit to type them in.</p>';
+      else{h+='<div class="names">';cl.names.forEach(function(nm,k){h+='<button class="nm'+(cl.away.indexOf(nm)>-1?' away':'')+(rmMode?' rm':'')+'" data-nm="'+c+':'+k+'">'+(rmMode?'✕ ':'')+esc(nm)+'</button>';});h+='</div>';}
+    }
+    h+='</div>';
+  }
+  h+='</div>';
+  if(S.nClasses>1){
+    h+='<div class="mingle"><button class="toggle'+(S.mingle?' on':'')+'" id="mingleBtn">🤝 Mingle: '+(S.mingle?'ON':'OFF')+'</button><b>'+(S.mingle?'Chat groups mix the classes. Each group has people from different classes.':'Chat groups are fully random. Classmates may work together.')+'</b></div>';
+  }
+  h+='<p class="sub">Arrived late? Tap ➕ to add a name. Away for now? Tap the name. Tap again to bring them back. Left the class? Tap ➖ Remove a name.</p></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-green" id="toTeams">Next: teams ▶</button>';
+  on("bk",function(){go("home");});on("toTeams",function(){go("teams");});
+  A.querySelectorAll("[data-ncl]").forEach(function(b){b.onclick=function(){S.nClasses=+b.getAttribute("data-ncl");render();};});
+  A.querySelectorAll("[data-nm]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-nm").split(":");var c=+p[0],cl=S.classes[c],nm=cl.names[+p[1]];
+    if(rmMode){cl.names.splice(+p[1],1);var ai=cl.away.indexOf(nm);if(ai>-1)cl.away.splice(ai,1);lastRemoved={c:c,n:nm,k:+p[1]};syncPeople();toast("Removed "+nm);render();return;}
+    var i=cl.away.indexOf(nm);if(i>-1)cl.away.splice(i,1);else cl.away.push(nm);syncPeople();render();};});
+  A.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){editClass(+b.getAttribute("data-edit"));};});
+  A.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){addName(+b.getAttribute("data-add"));};});
+  on("mingleBtn",function(){S.mingle=!S.mingle;render();});
+  on("hideL",function(){hideList=!hideList;render();});
+  on("rmMode",function(){rmMode=!rmMode;render();});
+  on("undoRm",function(){var r=lastRemoved;if(!r)return;var cl=S.classes[r.c];if(cl.names.indexOf(r.n)<0)cl.names.splice(Math.min(r.k,cl.names.length),0,r.n);lastRemoved=null;render();toast("Welcome back, "+r.n+"!");});
+  on("delNames",function(){if(!delArm){delArm=true;render();setTimeout(function(){delArm=false;if(cur==="classes")render();},4000);return;}
+    delArm=false;S.classes.forEach(function(cl){cl.names=[];cl.away=[];});S.teams.forEach(function(t){t.members=[];});S.chat.groups=[];lastRemoved=null;render();toast("All names deleted");});
+};
+function addName(c){
+  var cl=S.classes[c];
+  openModal('<h2 class="disp" style="font-size:1.2rem;color:'+CLASS_COL[c][0]+'">➕ Add a name: '+esc(cl.name)+'</h2>'+
+    '<label class="sub" for="newNm" style="display:block;margin-top:.5rem">Student name</label><input id="newNm" class="oneline" maxlength="30" autocomplete="off">'+
+    '<div id="addMsg"></div><div class="row" style="margin-top:.6rem"><button class="btn b-green" id="nmAdd">➕ Add</button><button class="btn b-white" id="nmDone">✓ Done</button></div>');
+  var inp=$("newNm");try{inp.focus();}catch(e){}
+  var add=function(){var v=inp.value.trim();if(!v)return;
+    if(cl.names.some(function(x){return x.toLowerCase()===v.toLowerCase();})){$("addMsg").innerHTML='<div class="note red">'+esc(v)+' is already in this class.</div>';return;}
+    cl.names.push(v);var ai=cl.away.indexOf(v);if(ai>-1)cl.away.splice(ai,1);inp.value="";$("addMsg").innerHTML='<div class="note">✓ Added '+esc(v)+'. Add another, or tap Done.</div>';save();try{inp.focus();}catch(e){}};
+  on("nmAdd",add);inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();add();}});
+  on("nmDone",function(){closeModal();render();});onModalClose=function(){render();};
+}
+function editClass(c){
+  var cl=S.classes[c];
+  openModal('<h2 class="disp" style="font-size:1.2rem;color:'+CLASS_COL[c][0]+'">✏️ '+esc(cl.name)+'</h2>'+
+    '<label class="sub" for="clName" style="display:block;margin-top:.5rem">Class name</label><input id="clName" class="oneline" value="'+esc(cl.name)+'">'+
+    '<label class="sub" for="clNames" style="display:block;margin-top:.6rem">Student names: one name on each line</label><textarea id="clNames" class="names-in">'+esc(cl.names.join("\n"))+'</textarea>'+
+    '<div class="row" style="margin-top:.6rem"><button class="btn b-green" id="clSave">✓ Save</button><button class="btn b-white" id="clCancel">Cancel</button></div>');
+  on("clCancel",closeModal);
+  on("clSave",function(){
+    var nm=$("clName").value.trim()||CLASS_DEF[c];
+    var list=$("clNames").value.split(/\n|,/).map(function(x){return x.trim();}).filter(function(x){return x;});
+    var seen={};list=list.filter(function(x){if(seen[x.toLowerCase()])return false;seen[x.toLowerCase()]=1;return true;});
+    cl.name=nm;cl.names=list;cl.away=cl.away.filter(function(x){return list.indexOf(x)>-1;});syncPeople();closeModal();render();});
+}
+/* keep teams and chat groups up to date when names change (away, removed, added) */
+function syncPeople(){
+  var here={};presentNames().forEach(function(p){here[p.n]=p.c;});
+  if(S.teamMode!=="type")S.teams.forEach(function(t){t.members=t.members.filter(function(m){return m in here;});});
+  if(S.chat&&S.chat.groups)S.chat.groups=S.chat.groups.map(function(g){return g.filter(function(p){return p.n in here;}).map(function(p){return {n:p.n,c:here[p.n]};});}).filter(function(g){return g.length;});
+  save();
+}
+function unassigned(list){var used={};list.forEach(function(n){used[n]=1;});return presentNames().filter(function(p){return !used[p.n];});}
+function smallest(groups,p){/* smallest group; with mingle prefer one without this class */
+  var best=-1;groups.forEach(function(g,i){var len=g.length,has=S.mingle&&S.nClasses>1&&g.some(function(x){return (x.c!==undefined?x.c:classOf(x))===p.c;});
+    var score=len*2+(has?1:0);if(best<0||score<best.s)best={i:i,s:score};});return best.i===undefined?0:best.i;}
+
+/* mix names into k buckets; mingle spreads classes */
+function mixInto(k,force){
+  var people=presentNames(),buckets=[];for(var i=0;i<k;i++)buckets.push([]);
+  if((force||S.mingle)&&S.nClasses>1){
+    var byC=[];for(var c=0;c<S.nClasses;c++)byC.push(shuffle(people.filter(function(p){return p.c===c;})));
+    var order=[];var max=Math.max.apply(null,byC.map(function(a){return a.length;}));
+    var cls=shuffle(byC.map(function(_,i){return i;}));
+    for(var r=0;r<max;r++)cls.forEach(function(c){if(byC[c][r])order.push(byC[c][r]);});
+    order.forEach(function(p,j){buckets[j%k].push(p);});
+  }else shuffle(people).forEach(function(p,j){buckets[j%k].push(p);});
+  return buckets;
+}
+
+/* =====================================================================
+   TEAMS
+   ===================================================================== */
+var scoreArm=false;
+function classOf(name){for(var c=0;c<S.nClasses;c++)if(S.classes[c].names.indexOf(name)>-1)return c;return -1;}
+function memChips(list){return '<div class="names" style="margin-top:.35rem">'+list.map(function(m){var c=classOf(m);
+  return '<span class="nm" style="--cc:'+(c>-1?CLASS_COL[c][0]:'#888')+';display:inline-flex;align-items:center;cursor:default">'+esc(m)+'</span>';}).join("")+'</div>';}
+SCREENS.teams=function(){
+  if(!S.teamMode)S.teamMode="mingle";
+  var M=S.teamMode,np=presentNames().length;
+  var h='<div class="card ribbon"><h2 class="disp" style="font-size:1.2rem">🦘 Teams</h2>';
+  /* step 1: how */
+  h+='<p class="sub" style="font-weight:900;color:var(--green-d)">1. How do you want to make teams?</p><div class="tmodes">';
+  [["type","✏️","Type the names","You type who is in each team."],
+   ["mingle","🤝","Mingle all classes","Every team gets students from each class."],
+   ["class","🏫","One team per class","Each class is a team."],
+   ["solo","🙋","Just me","One player on their own."]].forEach(function(o){
+    var onm=(o[0]==="solo")?S.solo:(!S.solo&&M===o[0]);
+    h+='<button class="tmode'+(onm?' on':'')+'" data-tm="'+o[0]+'"><span class="tme">'+o[1]+'</span><b>'+o[2]+'</b><small>'+o[3]+'</small></button>';});
+  h+='</div>';
+  if(S.solo){h+='<div class="note">Just me: one player. Your points show as "Me".</div>';}
+  else{
+    /* step 2: how many */
+    if(M==="class"){
+      if(S.nClasses<2)h+='<div class="note red">You have 1 class. Choose 2, 3 or 4 classes in "Who is here today?" first.</div><button class="btn b-sea" id="toCls">👋 Who is here today?</button>';
+      else h+='<p class="sub" style="font-weight:900;color:var(--green-d);margin-top:.8rem">2. '+S.nClasses+' classes = '+S.nClasses+' teams</p><button class="btn b-sea" id="mkClassTeams">🏫 Make class teams</button>';
+    }else{
+      h+='<p class="sub" style="font-weight:900;color:var(--green-d);margin-top:.8rem">2. How many teams?</p><div class="row">';
+      for(var n=2;n<=10;n++)h+='<button class="chip'+(S.nTeams===n?' on':'')+'" data-nt="'+n+'">'+n+'</button>';
+      h+='</div>';
+      if(M==="mingle"){
+        h+='<div class="row" style="margin-top:.6rem"><button class="btn b-sea" id="mkTeams">🔀 '+(S.teams.slice(0,S.nTeams).some(function(t){return t.members.length;})?'Mix again':'Mix all classes into teams')+'</button><button class="btn b-white" id="clrMem">Clear team members</button></div>';
+        if(!np)h+='<p class="sub">Add names in "Who is here today?" first.</p>';
+        var hasT=S.teams.slice(0,S.nTeams).some(function(t){return t.members.length;});
+        var lateT=hasT?unassigned([].concat.apply([],S.teams.slice(0,S.nTeams).map(function(t){return t.members;}))):[];
+        if(lateT.length)h+='<div class="note" style="margin-top:.6rem">👋 New here: '+lateT.map(function(p){return esc(p.n);}).join(", ")+' <button class="btn b-gold" id="lateTeam" style="margin-left:.4rem">➕ Put them in teams</button></div>';
+        else if(S.nClasses<2)h+='<p class="sub">Only 1 class: students are mixed at random.</p>';
+      }
+    }
+    /* step 3: names + members */
+    if(!(M==="class"&&S.nClasses<2)){
+      h+='<p class="sub" style="font-weight:900;color:var(--green-d);margin-top:.9rem">3. Team names'+(M==="type"?' and members':'')+'</p><p class="sub">Type a team name, or tap 🎲 for a fun name.</p><div class="teams">';
+      teamsList().forEach(function(i){var t=S.teams[i];
+        h+='<div class="team" style="--tc:'+TEAM_COL[i]+'"><div class="th"><span class="tdot">'+TEAM_EMO[i]+'</span><input data-tname="'+i+'" maxlength="24" placeholder="Team '+(i+1)+'" value="'+esc(t.name)+'" aria-label="Team '+(i+1)+' name"><button class="dice" data-dice="'+i+'" aria-label="Pick a fun name">🎲</button></div>';
+        if(M==="type")h+='<textarea class="memin" data-tmem="'+i+'" placeholder="Who is in this team? One name on each line." aria-label="Team '+(i+1)+' members">'+esc(t.members.join("\n"))+'</textarea>';
+        else if(t.members.length)h+=memChips(t.members);
+        h+='</div>';});
+      h+='</div>';
+    }
+  }
+  h+='</div><div class="card"><h2 class="disp" style="font-size:1rem">Do the teams stay the same?</h2><p class="sub">Yes. The same teams play all the games, and their points add up in the Christmas Cup. You can change the teams any time: tap 🦘 Teams in a game. Points stay with each team number.</p></div><div class="card"><h2 class="disp" style="font-size:1rem">Scores</h2><p class="sub">Points from all games add up in the Christmas Cup.</p><button class="btn b-white" id="rsScores">'+(scoreArm?'Tap again to clear scores':'↺ Clear all scores')+'</button></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-green" id="toGames">Choose a game ▶</button>';
+  on("bk",function(){go("home");});on("toGames",function(){go("home");});on("toCls",function(){go("classes");});
+  A.querySelectorAll("[data-tm]").forEach(function(b){b.onclick=function(){var m=b.getAttribute("data-tm");
+    if(m==="solo"){S.solo=true;}else{S.solo=false;
+      if(m!==S.teamMode)S.teams.forEach(function(t){t.members=[];if(t.fromClass&&m!=="class"){t.name="";t.fromClass=false;}});
+      S.teamMode=m;if(m==="class"&&S.nClasses>=2)makeClassTeams();}
+    S.turn=0;render();};});
+  A.querySelectorAll("[data-nt]").forEach(function(b){b.onclick=function(){S.nTeams=+b.getAttribute("data-nt");S.turn=0;
+    if(S.teamMode==="mingle"&&S.teams.some(function(t){return t.members.length;})&&presentNames().length){mingleTeams();}render();};});
+  A.querySelectorAll("[data-tname]").forEach(function(inp){inp.oninput=function(){var t=S.teams[+inp.getAttribute("data-tname")];t.name=inp.value;t.fromClass=false;save();};});
+  A.querySelectorAll("[data-tmem]").forEach(function(ta){ta.oninput=function(){S.teams[+ta.getAttribute("data-tmem")].members=ta.value.split(/\n|,/).map(function(x){return x.trim();}).filter(function(x){return x;});save();};});
+  A.querySelectorAll("[data-dice]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-dice");var used=S.teams.map(function(t){return t.name;});var pool=NAME_POOL.filter(function(n){return used.indexOf(n)<0;});S.teams[i].name=rnd(pool.length?pool:NAME_POOL);S.teams[i].fromClass=false;render();};});
+  on("mkTeams",function(){if(!presentNames().length){toast("Add names first");return;}mingleTeams();render();toast("Teams are ready!");});
+  on("lateTeam",function(){var groups=S.teams.slice(0,S.nTeams).map(function(t){return t.members.map(function(m){return {n:m,c:classOf(m)};});});
+    unassigned([].concat.apply([],S.teams.slice(0,S.nTeams).map(function(t){return t.members;}))).forEach(function(p){var gi=smallest(groups,p);groups[gi].push(p);S.teams[gi].members.push(p.n);});save();render();toast("Added to teams!");});
+  on("mkClassTeams",function(){makeClassTeams();render();toast("Class teams are ready!");});
+  on("clrMem",function(){S.teams.forEach(function(t){t.members=[];});render();});
+  on("rsScores",function(){if(!scoreArm){scoreArm=true;render();setTimeout(function(){scoreArm=false;if(cur==="teams")render();},4000);return;}scoreArm=false;S.teams.forEach(function(t){t.score=0;});render();toast("Scores cleared");});
+};
+function mingleTeams(){var b=mixInto(S.nTeams,true);S.teams.forEach(function(t,i){t.members=i<S.nTeams?b[i].map(function(p){return p.n;}):[];});save();}
+function makeClassTeams(){
+  S.nTeams=S.nClasses;
+  for(var c=0;c<10;c++){var t=S.teams[c];
+    if(c<S.nClasses){var cl=S.classes[c];
+      if(!t.name||t.fromClass){t.name=cl.name;t.fromClass=true;}
+      t.members=cl.names.filter(function(n){return cl.away.indexOf(n)<0;});}
+    else t.members=[];}
+  save();
+}
+
+/* =====================================================================
+   SCORES: Christmas Cup
+   ===================================================================== */
+SCREENS.scores=function(){
+  var L=teamsList(),max=Math.max(100,Math.max.apply(null,L.map(function(i){return S.teams[i].score||0;})));
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#e09f00,#d62839)"><span class="ge">🏆</span><div><small>All games</small><h1 class="disp">The Christmas Cup</h1></div></div>';
+  h+='<div class="card leaf"><p class="sub">Who will surf to the finish first?</p>';
+  L.forEach(function(i){var sc=S.teams[i].score||0;var pct=6+Math.round(sc/max*80);
+    h+='<div class="lane" style="--tc:'+TEAM_COL[i]+'"><div class="rider" style="left:'+pct+'%"><span>'+(S.solo?'🙋':TEAM_EMO[i])+'🏄</span><b>'+esc(tName(i))+': '+sc+'</b></div></div>';});
+  h+='</div>';
+  if(L.length>1){
+    var sorted=L.slice().sort(function(a,b){return (S.teams[b].score||0)-(S.teams[a].score||0);});
+    var cols=["#ffd23f","#e0e0e0","#e6a35c"],hs=["8rem","6rem","4.5rem"],medal=["🥇","🥈","🥉"],ord=[1,0,2];
+    h+='<div class="card"><h2 class="disp" style="font-size:1rem;text-align:center">Podium</h2><div class="podium">';
+    ord.forEach(function(p){var i=sorted[p];if(i===undefined)return;h+='<div class="pod" style="background:'+cols[p]+';height:'+hs[p]+'"><div class="pe">'+medal[p]+'</div>'+esc(tName(i))+'<br>'+(S.teams[i].score||0)+'</div>';});
+    h+='</div><button class="btn b-gold wide" id="party">🎉 Celebrate!</button></div>';
+  }
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-white" id="toTeams">🦘 Teams</button>';
+  on("bk",function(){go("home");});on("toTeams",function(){go("teams");});on("party",function(){celebrate(true);});
+};
+
+/* =====================================================================
+   GAME 1: CHRISTMAS CHAT (mingle)
+   ===================================================================== */
+SCREENS.chat=function(){
+  var C=S.chat,np=presentNames();
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#1f7a4d,#00a6a6)"><span class="ge">💬</span><div><small>Game 1 · mingle</small><h1 class="disp">Christmas Chat</h1></div></div>';
+  h+='<div class="how"><b>How to play:</b> Make mixed groups. Show a question. Everyone in the group answers. Ask "Why?" or "Who with?" too!</div>';
+  /* groups */
+  h+='<div class="card leaf"><h2 class="disp" style="font-size:1.05rem">1. Make groups</h2>';
+  if(!np.length){h+='<p class="sub">No names yet. Add them in "Who is here today?".</p><button class="btn b-sea" id="toCls">👋 Who is here today?</button>';}
+  else{
+    h+='<p class="sub">'+np.length+' students here'+(S.nClasses>1?' · '+S.nClasses+' classes · Mingle '+(S.mingle?'ON 🤝':'OFF'):'')+'. People in each group:</p><div class="row">';
+    [2,3,4].forEach(function(n){h+='<button class="chip'+(C.size===n?' on':'')+'" data-gs="'+n+'">'+n+'</button>';});
+    h+='<button class="btn b-green" id="mkG">🔀 '+(C.groups.length?'Mix again':'Make groups')+'</button></div>';
+    var newP=C.groups.length?unassigned([].concat.apply([],C.groups).map(function(p){return p.n;})):[];
+    if(newP.length)h+='<div class="note" style="margin-top:.6rem">👋 New here: '+newP.map(function(p){return esc(p.n);}).join(", ")+' <button class="btn b-gold" id="addLate" style="margin-left:.4rem">➕ Put them in groups</button></div>';
+    if(C.groups.length){h+='<div class="groups" style="margin-top:.6rem">';
+      C.groups.forEach(function(g,i){h+='<div class="grp"><b>Group '+(i+1)+'</b><div class="gn">'+g.map(function(p){return '<span style="background:'+CLASS_COL[p.c][0]+'">'+esc(p.n)+'</span>';}).join("")+'</div></div>';});
+      h+='</div>';}
+  }
+  h+='</div>';
+  /* question */
+  h+='<div class="card ribbon"><h2 class="disp" style="font-size:1.05rem">2. Christmas questions</h2><p class="sub">Choose a type.</p><div class="row">';
+  [["x","🎲","Mix"],["p",CHAT.p.emo,CHAT.p.label],["l",CHAT.l.emo,CHAT.l.label],["m",CHAT.m.emo,CHAT.m.label]].forEach(function(o){h+='<button class="chip'+(C.cat===o[0]?' on':'')+'" data-cc="'+o[0]+'">'+o[1]+' '+o[2]+'</button>';});
+  h+='</div>';
+  if(C.q){var cat=CHAT[C.q[0]],it=cat.items[C.q[1]];
+    h+='<div class="bigcard flipin" style="background:linear-gradient(135deg,'+cat.col+','+cat.col+'cc)"><div class="bce">'+cat.emo+'</div><div style="font-weight:900;opacity:.9">'+cat.label+'</div>'+
+      '<div class="bct">'+esc(it[0])+'</div><div class="bcs">💡 '+esc(it[1])+'</div>'+(C.spk?'<div><span class="speaker">🎤 '+esc(C.spk)+' answers first!</span></div>':'')+'</div>';}
+  else h+='<div class="bigcard" style="background:linear-gradient(135deg,#00a6a6,#1f7a4d)"><div class="bce">🎄</div><div class="bct">Tap "New question" to start!</div></div>';
+  h+='<div class="row"><button class="btn b-red" id="newQ" style="flex:1">🎁 New question</button><button class="btn b-gold" id="pickSp" style="flex:1">🎤 Who answers first?</button><button class="btn b-white" id="chTimer">⏱ 2 min</button></div></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-red" id="newQ2">🎁 New question</button>';
+  on("bk",function(){go("home");});on("toCls",function(){go("classes");});
+  A.querySelectorAll("[data-gs]").forEach(function(b){b.onclick=function(){C.size=+b.getAttribute("data-gs");render();};});
+  on("mkG",function(){var k=Math.max(1,Math.round(np.length/C.size));C.groups=mixInto(k).filter(function(g){return g.length;});C.spk=null;render();});
+  on("addLate",function(){unassigned([].concat.apply([],C.groups).map(function(p){return p.n;})).forEach(function(p){C.groups[smallest(C.groups,p)].push(p);});render();toast("Added to groups!");});
+  A.querySelectorAll("[data-cc]").forEach(function(b){b.onclick=function(){C.cat=b.getAttribute("data-cc");render();};});
+  var nq=function(){var cats=C.cat==="x"?["p","l","m"]:[C.cat];var c=rnd(cats);var used=C.used[c]||[];var left=CHAT[c].items.map(function(_,i){return i;}).filter(function(i){return used.indexOf(i)<0;});
+    if(!left.length){used=[];left=CHAT[c].items.map(function(_,i){return i;});}var qi=rnd(left);used.push(qi);C.used[c]=used;C.q=[c,qi];C.spk=null;render();};
+  on("newQ",nq);on("newQ2",nq);
+  on("pickSp",function(){if(!np.length){toast("Add names first");return;}C.spk=rnd(np).n;if(!C.q){nq();C.spk=rnd(np).n;}render();});
+  on("chTimer",function(){startTimer(120);toast("⏱ 2 minutes. Start talking!");});
+};
+
+/* =====================================================================
+   GAME 2: BUSH BLOCKBUSTERS (hex board)
+   ===================================================================== */
+function bbNew(){var idx=shuffle(BB.map(function(_,i){return i;}));return {cells:idx.map(function(k){return {k:k,o:-1};}),win:-1,a:0,b:1};}
+function bbNb(r,c){var odd=r%2===1;var d=odd?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
+  return d.map(function(x){return [r+x[0],c+x[1]];}).filter(function(p){return p[0]>=0&&p[0]<5&&p[1]>=0&&p[1]<5;});}
+function bbWin(G,who){/* who 0 = left-right (team a), 1 = top-bottom (team b) */
+  var seen={},q=[];for(var i=0;i<5;i++){var r=who===0?i:0,c=who===0?0:i;if(G.cells[r*5+c].o===who){q.push([r,c]);seen[r+","+c]=1;}}
+  while(q.length){var p=q.shift();if((who===0&&p[1]===4)||(who===1&&p[0]===4))return true;
+    bbNb(p[0],p[1]).forEach(function(n){var k=n[0]+","+n[1];if(!seen[k]&&G.cells[n[0]*5+n[1]].o===who){seen[k]=1;q.push(n);}});}
+  return false;}
+SCREENS.bb=function(){
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#d62839,#9e1b2a)"><span class="ge">🐝</span><div><small>Game 2 · 2 teams</small><h1 class="disp">Bush Blockbusters</h1></div></div>';
+  if(S.solo||S.nTeams<2){A.innerHTML=h+'<div class="card"><p>This game needs 2 or more teams.</p><button class="btn b-green" id="toT">🦘 Choose teams</button></div>';on("toT",function(){go("teams");});BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button>';on("bk",function(){go("home");});return;}
+  if(!S.bb)S.bb=bbNew();var G=S.bb;
+  if(G.a>=S.nTeams||G.b>=S.nTeams){G.a=0;G.b=1;}
+  var ca=TEAM_COL[G.a],cb=TEAM_COL[G.b];
+  h+='<div class="how"><b>How to play:</b> Tap a hexagon. Read the clue. The first team to say the answer wins the hexagon. <b style="color:'+ca+'">'+esc(tName(G.a))+'</b> go left to right. <b style="color:'+cb+'">'+esc(tName(G.b))+'</b> go top to bottom.</div>';
+  if(S.nTeams>2){h+='<div class="row" style="font-size:.85rem"><span style="font-weight:900">Playing:</span>';
+    teamsList().forEach(function(i){h+='<button class="chip'+(i===G.a||i===G.b?' on':'')+'" data-bbt="'+i+'" style="border-color:'+TEAM_COL[i]+'">'+TEAM_EMO[i]+' '+esc(tName(i))+'</button>';});h+='</div>';}
+  h+=stripHTML(false);
+  h+='<div class="hexlegend"><span style="background:'+ca+'">'+TEAM_EMO[G.a]+' '+esc(tName(G.a))+' ⟷</span><span style="background:'+cb+'">'+TEAM_EMO[G.b]+' '+esc(tName(G.b))+' ↕</span></div>';
+  h+='<div class="hexwrap" style="--teamA:'+ca+';--teamB:'+cb+'"><div class="hexgrid" id="hexgrid"></div></div>';
+  if(G.win>-1)h+='<div class="bigcard pop" style="background:'+TEAM_COL[G.win]+'"><div class="bce">🏆</div><div class="bct">'+esc(tName(G.win))+' made a path!</div><div class="bcs">+500 bonus points</div></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="bbNew">↺ New board</button>';
+  on("bk",function(){go("home");});
+  var arm=false;on("bbNew",function(){if(!arm&&G.win<0&&G.cells.some(function(c){return c.o>-1;})){arm=true;this.textContent="Tap again for a new board";var t=this;setTimeout(function(){arm=false;t.textContent="↺ New board";},4000);return;}var a=G.a,b=G.b;S.bb=bbNew();S.bb.a=a;S.bb.b=b;render();});
+  A.querySelectorAll("[data-bbt]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-bbt");if(i===G.a||i===G.b)return;G.b=G.a;G.a=i;render();};});
+  bindStrip();drawHex();
+  window.onresize=function(){if(cur==="bb")drawHex();};
+};
+function drawHex(){
+  var G=S.bb,box=$("hexgrid");if(!box)return;
+  var W=box.parentNode.clientWidth-34;var w=Math.min(96,Math.floor(W/5.5));var hgt=w*1.1547;
+  box.style.width=(w*5.5)+"px";box.style.height=(hgt*0.75*4+hgt)+"px";
+  var h="";
+  G.cells.forEach(function(cell,i){var r=Math.floor(i/5),c=i%5;var x=c*w+(r%2?w/2:0),y=r*hgt*0.75;
+    var cls=cell.o===G.a?' ta':(cell.o===G.b?' tb':(i===12&&G.cells.every(function(z){return z.o<0;})?' start':''));
+    h+='<button class="hex'+cls+'" data-hex="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+(w-4)+'px;height:'+(hgt-4)+'px;--hf:'+Math.max(13,Math.round(w/3.4))+'px">'+BB[cell.k][0]+'</button>';});
+  box.innerHTML=h;
+  box.querySelectorAll("[data-hex]").forEach(function(b){b.onclick=function(){bbClue(+b.getAttribute("data-hex"));};});
+}
+function bbClue(i){
+  var G=S.bb,cell=G.cells[i],cl=BB[cell.k];
+  var html='<div style="text-align:center"><div style="display:inline-grid;place-items:center;width:5rem;height:5.6rem;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--gold);font-weight:900;font-size:1.5rem">'+cl[0]+'</div></div>'+
+    '<div class="qbig" style="text-align:center">'+esc(cl[1])+'</div><div id="bbAns" class="fb ok" hidden>✓ '+esc(cl[2])+'</div>'+
+    '<button class="btn b-gold wide" id="bbShow">👀 Show the answer</button>'+
+    '<p style="font-weight:900;margin:.7rem 0 .2rem">Who said it first?</p><div class="row">'+
+    [G.a,G.b].map(function(t){return '<button class="btn" style="background:'+TEAM_COL[t]+';color:#fff;flex:1" data-bbw="'+t+'">'+TEAM_EMO[t]+' '+esc(tName(t))+'</button>';}).join("")+
+    '<button class="btn b-white" data-bbw="-1" style="flex:1">Nobody</button></div>';
+  openModal(html);
+  on("bbShow",function(){$("bbAns").hidden=false;this.hidden=true;});
+  MB.querySelectorAll("[data-bbw]").forEach(function(b){b.onclick=function(){var t=+b.getAttribute("data-bbw");
+    cell.o=t;if(t>-1){addPts(t,100);var who=t===G.a?0:1;if(G.win<0&&bbWin(G,who)){G.win=t;addPts(t,500);onModalClose=function(){celebrate(true);};}}
+    else cell.o=-1;save();closeModal();render();};});
+}
+
+/* =====================================================================
+   GAME 3: SUMMER SANTA QUIZ (board)
+   ===================================================================== */
+SCREENS.quiz=function(){
+  if(!S.quiz)S.quiz={done:{},bonus:Math.floor(Math.random()*25)};var Q=S.quiz;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#e09f00,#d62839)"><span class="ge">🦘</span><div><small>Game 3 · teams or solo</small><h1 class="disp">Summer Santa Quiz</h1></div></div>';
+  h+='<div class="how"><b>How to play:</b> The team with ▶ picks a box. Answer the question. Right answer = points! One box has a secret double bonus 🎁.</div>';
+  h+=stripHTML(true);
+  h+='<div class="board">';
+  QCATS.forEach(function(c){h+='<div class="bh"><span>'+c.e+'</span>'+esc(c.t)+'</div>';});
+  for(var r=0;r<5;r++)for(var c=0;c<5;c++){var id=r*5+c;h+='<button class="bt'+(Q.done[id]?' done':'')+'" data-qz="'+id+'"'+(Q.done[id]?' disabled':'')+'>'+(Q.done[id]?'✓':(r+1)*100)+'</button>';}
+  h+='</div>';
+  var nd=Object.keys(Q.done).length;
+  if(nd===25)h+='<div class="bigcard pop" style="background:linear-gradient(135deg,#1f7a4d,#00a6a6)"><div class="bce">🎉</div><div class="bct">Board finished!</div><div class="bcs">Check the Christmas Cup 🏆</div></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="qzNew">↺ New board</button>';
+  on("bk",function(){go("home");});
+  var arm=false;on("qzNew",function(){if(!arm&&nd&&nd<25){arm=true;this.textContent="Tap again for a new board";var t=this;setTimeout(function(){arm=false;t.textContent="↺ New board";},4000);return;}S.quiz=null;render();});
+  bindStrip();
+  A.querySelectorAll("[data-qz]").forEach(function(b){b.onclick=function(){quizQ(+b.getAttribute("data-qz"));};});
+};
+function quizQ(id){
+  var Q=S.quiz,r=Math.floor(id/5),c=id%5,it=QCATS[c].q[r],val=(r+1)*100,bonus=id===Q.bonus;if(bonus)val*=2;
+  var opts=placeOpts([it[1],it[2],it[3]],QPOS[id]);var tried=[];var answering=S.turn;
+  function draw(){
+    var html='<div style="font-weight:900;color:var(--red)">'+QCATS[c].e+' '+esc(QCATS[c].t)+' · '+val+' points'+(bonus?' 🎁 DOUBLE BONUS!':'')+'</div><div class="qbig">'+esc(it[0])+'</div>';
+    if(!S.solo){html+='<div class="row" style="font-size:.85rem"><b>Answering:</b>';teamsList().forEach(function(i){html+='<button class="chip'+(i===answering?' on':'')+'" style="border-color:'+TEAM_COL[i]+'" data-ans="'+i+'">'+TEAM_EMO[i]+' '+esc(tName(i))+'</button>';});html+='</div>';}
+    opts.forEach(function(o,k){var no=tried.indexOf(k)>-1;html+='<button class="opt'+(no?' no':'')+'" data-o="'+k+'"'+(no?' disabled':'')+'><span class="L">'+"ABC"[k]+'</span>'+esc(o.t)+'</button>';});
+    html+='<div id="qfb">'+(tried.length?'<div class="fb bad">❌ Not that one. '+(S.solo?'Try again!':'Another team can try!')+'</div>':'')+'</div><button class="btn b-white wide" id="qSkip" style="margin-top:.4rem">Show the answer (no points)</button>';
+    openModal(html);
+    MB.querySelectorAll("[data-ans]").forEach(function(b){b.onclick=function(){answering=+b.getAttribute("data-ans");draw();};});
+    MB.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-o");
+      if(opts[k].right){addPts(answering,val);finish(true);}else{tried.push(k);if(!S.solo){var L=teamsList();answering=L[(L.indexOf(answering)+1)%L.length];}draw();}};});
+    on("qSkip",function(){finish(false);});
+  }
+  function finish(ok){
+    Q.done[id]=1;nextTurn();
+    var right=opts.filter(function(o){return o.right;})[0].t;
+    MB.innerHTML='<button class="mclose" id="mclose">✕</button><div class="qbig">'+esc(it[0])+'</div><div class="fb '+(ok?'ok':'bad')+'">'+(ok?'✓ Right! +'+val+' for '+esc(tName(answering)):'The answer is:')+'<span><b>'+esc(right)+'</b>. '+esc(it[4])+'</span></div><button class="btn b-green wide" id="qDone">Back to the board ▶</button>';
+    on("mclose",closeModal);on("qDone",closeModal);onModalClose=function(){render();};if(ok)celebrate(false);
+  }
+  draw();
+}
+
+/* =====================================================================
+   GAME 4: BEACH WORD SEARCH
+   ===================================================================== */
+function wsMake(){
+  var N=14;
+  for(var attempt=0;attempt<200;attempt++){
+    var g=[];for(var r=0;r<N;r++){g.push([]);for(var c=0;c<N;c++)g[r].push("");}
+    var pl=[],okAll=true;
+    shuffle(WORDS).sort(function(a,b){return b.length-a.length;}).forEach(function(w){
+      if(!okAll)return;var done=false;
+      for(var t=0;t<300&&!done;t++){var dir=Math.random()<.5?0:1;var r0=Math.floor(Math.random()*(dir?N-w.length+1:N)),c0=Math.floor(Math.random()*(dir?N:N-w.length+1));
+        var fit=true;for(var k=0;k<w.length;k++){var rr=r0+(dir?k:0),cc=c0+(dir?0:k);if(g[rr][cc]&&g[rr][cc]!==w[k]){fit=false;break;}}
+        if(fit){for(k=0;k<w.length;k++){g[r0+(dir?k:0)][c0+(dir?0:k)]=w[k];}pl.push({w:w,r:r0,c:c0,d:dir});done=true;}}
+      if(!done)okAll=false;});
+    if(okAll){var L="ABCDEFGHIKLMNOPRSTUWY";for(r=0;r<N;r++)for(c=0;c<N;c++)if(!g[r][c])g[r][c]=L[Math.floor(Math.random()*L.length)];
+      return {n:N,g:g.map(function(row){return row.join("");}),pl:pl,found:[],sel:null};}
+  }
+}
+var WS_COL=["#ff8a80","#80d8ff","#b9f6ca","#ffe57f","#ea80fc","#a7ffeb","#ffd180","#cfd8dc"];
+SCREENS.ws=function(){
+  if(!S.ws)S.ws=wsMake();var W=S.ws;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#00a6a6,#1565c0)"><span class="ge">🔎</span><div><small>Game 4 · teams or solo</small><h1 class="disp">Beach Word Search</h1></div></div>';
+  h+='<div class="how"><b>How to play:</b> Words go across ➡️ or down ⬇️. Tap the <b>first</b> letter. Then tap the <b>last</b> letter.</div>';
+  if(!S.solo)h+=stripHTML(false);
+  h+='<div class="wlist">'+WORDS.map(function(w){return '<span class="'+(W.found.indexOf(w)>-1?'got':'')+'">'+w.toLowerCase()+'</span>';}).join("")+'</div>';
+  h+='<div class="ws" style="grid-template-columns:repeat('+W.n+',minmax(0,1fr))">';
+  var colorOf={};W.found.forEach(function(w,fi){var p=W.pl.filter(function(x){return x.w===w;})[0];for(var k=0;k<w.length;k++){colorOf[(p.r+(p.d?k:0))+","+(p.c+(p.d?0:k))]=WS_COL[fi%WS_COL.length];}});
+  for(var r=0;r<W.n;r++)for(var c=0;c<W.n;c++){var key=r+","+c;var sel=W.sel&&W.sel[0]===r&&W.sel[1]===c;
+    h+='<button class="wc'+(sel?' sel':'')+'" data-wc="'+key+'" style="'+(colorOf[key]&&!sel?'background:'+colorOf[key]:'')+'">'+W.g[r][c]+'</button>';}
+  h+='</div><p style="text-align:center;font-weight:900">'+W.found.length+' of '+WORDS.length+' words found</p>';
+  if(W.found.length===WORDS.length)h+='<div class="bigcard pop" style="background:linear-gradient(135deg,#00a6a6,#1f7a4d)"><div class="bce">🏖️</div><div class="bct">All words found!</div></div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="wsNew">↺ New puzzle</button>';
+  on("bk",function(){go("home");});
+  var arm=false;on("wsNew",function(){if(!arm&&W.found.length&&W.found.length<WORDS.length){arm=true;this.textContent="Tap again for a new puzzle";var t=this;setTimeout(function(){arm=false;t.textContent="↺ New puzzle";},4000);return;}S.ws=wsMake();render();});
+  if(!S.solo)bindStrip();
+  A.querySelectorAll("[data-wc]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-wc").split(",").map(Number);wsTap(p[0],p[1]);};});
+};
+function wsTap(r,c){
+  var W=S.ws;
+  if(!W.sel){W.sel=[r,c];render();return;}
+  var a=W.sel;W.sel=null;
+  if(a[0]===r&&a[1]===c){render();return;}
+  var word="";
+  if(a[0]===r){var c1=Math.min(a[1],c),c2=Math.max(a[1],c);for(var k=c1;k<=c2;k++)word+=W.g[r][k];}
+  else if(a[1]===c){var r1=Math.min(a[0],r),r2=Math.max(a[0],r);for(k=r1;k<=r2;k++)word+=W.g[k][c];}
+  var rev=word.split("").reverse().join("");
+  var hit=WORDS.filter(function(w){return (w===word||w===rev)&&W.found.indexOf(w)<0;})[0];
+  if(hit){
+    var p=W.pl.filter(function(x){return x.w===hit;})[0];
+    var okPos=(p.d===0&&a[0]===r&&p.r===r&&Math.min(a[1],c)===p.c)||(p.d===1&&a[1]===c&&p.c===c&&Math.min(a[0],r)===p.r);
+    if(okPos){W.found.push(hit);render();celebrate(false);
+      if(!S.solo){openModal('<div class="qbig" style="text-align:center">🎉 '+hit.toLowerCase()+'</div>'+whoHTML("Who found it?",100)+'<button class="btn b-white wide" id="noWho" style="margin-top:.5rem">No points</button>');
+        MB.querySelectorAll("[data-who]").forEach(function(b){b.onclick=function(){addPts(+b.getAttribute("data-who"),100);closeModal();render();};});on("noWho",closeModal);}
+      else addPts(0,100);
+      return;}
+  }
+  toast(word.length>1?"Not a word on the list. Try again!":"Tap the first and the last letter.");render();
+}
+
+/* =====================================================================
+   GAME 5: PAIRS ON THE BEACH (memory)
+   ===================================================================== */
+function memNew(){var used=(S.memUsed||[]);var fresh2=PAIRS.filter(function(p){return used.indexOf(p[1])<0;});
+  if(fresh2.length<10){used=[];fresh2=PAIRS.slice();}var pick=shuffle(fresh2).slice(0,10);S.memUsed=used.concat(pick.map(function(p){return p[1];}));var cards=[];pick.forEach(function(p,i){cards.push({p:i,t:"e"});cards.push({p:i,t:"w"});});
+  return {pairs:pick,cards:shuffle(cards),up:[],got:{},moves:0,who:{}};}
+var memLock=false;
+SCREENS.mem=function(){
+  if(!S.mem)S.mem=memNew();var M=S.mem;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#8e6bd8,#d62839)"><span class="ge">🃏</span><div><small>Game 5 · teams or solo</small><h1 class="disp">Pairs on the Beach</h1></div></div>';
+  h+='<div class="how"><b>How to play:</b> Turn over two cards. Find a picture and its word. Match = points and go again! No match = next team.</div>';
+  h+=S.solo?'<p style="font-weight:900;text-align:center">Turns: '+M.moves+' · Pairs: '+Object.keys(M.got).length+' of 10</p>':stripHTML(true);
+  h+='<div class="mem">';
+  M.cards.forEach(function(cd,i){var p=M.pairs[cd.p];var face=cd.t==="e"?'<span class="em">'+p[0]+'</span>':'<span>'+esc(p[1])+'</span>';
+    var st=M.got[cd.p]?' got':(M.up.indexOf(i)>-1?' up':'');
+    h+='<button class="mc'+st+'" data-mc="'+i+'" aria-label="Card"><span class="in"><span class="fa">🎄</span><span class="fb2">'+face+'</span></span></button>';});
+  h+='</div>';
+  if(Object.keys(M.got).length===10)h+='<div class="bigcard pop" style="background:linear-gradient(135deg,#8e6bd8,#00a6a6)"><div class="bce">🌟</div><div class="bct">All pairs found!</div>'+(S.solo?'<div class="bcs">You used '+M.moves+' turns.</div>':'')+'</div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="memNew">↺ New cards</button>';
+  on("bk",function(){go("home");});on("memNew",function(){S.mem=memNew();memLock=false;render();});
+  if(!S.solo)bindStrip();
+  A.querySelectorAll("[data-mc]").forEach(function(b){b.onclick=function(){memTap(+b.getAttribute("data-mc"));};});
+};
+function memTap(i){
+  var M=S.mem;if(memLock||M.got[M.cards[i].p]||M.up.indexOf(i)>-1)return;
+  M.up.push(i);
+  var el=A.querySelector('[data-mc="'+i+'"]');if(el)el.classList.add("up");
+  if(M.up.length<2){save();return;}
+  M.moves++;var a=M.cards[M.up[0]],b=M.cards[M.up[1]];
+  if(a.p===b.p){M.got[a.p]=1;M.up=[];addPts(S.solo?0:S.turn,100);setTimeout(function(){render();celebrate(false);toast("Match! +100 · Go again!");},500);}
+  else{memLock=true;setTimeout(function(){M.up=[];memLock=false;if(!S.solo){nextTurn();toast("Next team: "+tName(S.turn));}render();},1400);}
+  save();
+}
+
+/* =====================================================================
+   GAME 6: FACT OR FAKE
+   ===================================================================== */
+SCREENS.ff=function(){
+  if(!S.ff)S.ff={i:0,shown:false,pick:null,right:0,picked:[]};var F=S.ff;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#1565c0,#00a6a6)"><span class="ge">👍</span><div><small>Game 6 · teams or solo</small><h1 class="disp">Fact or Fake?</h1></div></div>';
+  if(F.i>=FACTS.length){
+    h+='<div class="bigcard pop" style="background:linear-gradient(135deg,#1565c0,#8e6bd8)"><div class="bce">🎉</div><div class="bct">All done!</div>'+(S.solo?'<div class="bcs">You got '+F.right+' of '+FACTS.length+' right.</div>':'<div class="bcs">Check the Christmas Cup 🏆</div>')+'</div>';
+    A.innerHTML=h;BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="ffAgain">↺ Play again</button>';
+    on("bk",function(){go("home");});on("ffAgain",function(){S.ff=null;render();});return;}
+  var f=FACTS[F.i];
+  h+='<div class="how"><b>How to play:</b> Read the sentence. True? Show thongs up 👍. False? Thongs down 👎. '+(S.solo?'Tap your answer.':'The teacher shows the answer.')+'</div>';
+  if(!S.solo)h+=stripHTML(false);
+  h+='<p style="text-align:center;font-weight:900;margin:.3rem 0">Card '+(F.i+1)+' of '+FACTS.length+'</p>';
+  h+='<div class="bigcard flipin" style="background:linear-gradient(135deg,#1565c0,#00a6a6)"><div class="bce">🩴</div><div class="bct">'+esc(f[0])+'</div></div>';
+  if(!F.shown){
+    if(S.solo)h+='<div class="tf"><button class="btn b-green" id="ffT">👍 True</button><button class="btn b-red" id="ffF">👎 False</button></div>';
+    else h+='<button class="btn b-gold wide" id="ffShow" style="min-height:3.6rem;font-size:1.2rem">👀 Show the answer</button>';
+  }else{
+    var good=S.solo?(F.pick===f[1]):null;
+    h+='<div class="fb '+(S.solo?(good?'ok':'bad'):'ok')+' pop" style="font-size:1.2rem;text-align:center">'+(S.solo?(good?'✓ Yes! ':'❌ Oops! '):'')+(f[1]?'👍 TRUE':'👎 FALSE')+'<span>'+esc(f[2])+'</span></div>';
+    if(!S.solo){h+='<p style="font-weight:900;margin:.5rem 0 .2rem">Which teams were right? (+100 each)</p><div class="row">';
+      teamsList().forEach(function(i){var on2=F.picked.indexOf(i)>-1;h+='<button class="chip'+(on2?' on':'')+'" data-ffp="'+i+'" style="border-color:'+TEAM_COL[i]+(on2?';background:'+TEAM_COL[i]:'')+'">'+(on2?'✓ ':'')+TEAM_EMO[i]+' '+esc(tName(i))+'</button>';});h+='</div>';}
+  }
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button>'+(F.shown?'<button class="btn b-green" id="ffNext">Next card ▶</button>':'');
+  on("bk",function(){go("home");});if(!S.solo)bindStrip();
+  var pick=function(v){F.pick=v;F.shown=true;if(v===f[1]){F.right++;addPts(0,100);celebrate(false);}render();};
+  on("ffT",function(){pick(true);});on("ffF",function(){pick(false);});
+  on("ffShow",function(){F.shown=true;F.picked=[];render();});
+  A.querySelectorAll("[data-ffp]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-ffp");var k=F.picked.indexOf(i);if(k>-1)F.picked.splice(k,1);else F.picked.push(i);render();};});
+  on("ffNext",function(){if(!S.solo)F.picked.forEach(function(i){addPts(i,100);});F.i++;F.shown=false;F.pick=null;F.picked=[];render();});
+};
+
+/* =====================================================================
+   GAME 7: FIX THE QUESTION
+   ===================================================================== */
+SCREENS.qb=function(){
+  if(!S.qb)S.qb={i:0,tried:[],ok:false,right:0};var B=S.qb;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#ef6c00,#d62839)"><span class="ge">❓</span><div><small>Game 7 · teams or solo</small><h1 class="disp">Fix the Question</h1></div></div>';
+  if(B.i>=QB.length){
+    h+='<div class="bigcard pop" style="background:linear-gradient(135deg,#ef6c00,#8e6bd8)"><div class="bce">🎉</div><div class="bct">All questions fixed!</div>'+(S.solo?'<div class="bcs">Right first time: '+B.right+' of '+QB.length+'</div>':'')+'</div>';
+    A.innerHTML=h;BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button><button class="btn b-gold" id="qbAgain">↺ Play again</button>';
+    on("bk",function(){go("home");});on("qbAgain",function(){S.qb=null;render();});return;}
+  var q=QB[B.i],opts=placeOpts([q[2],q[3],q[4]],QBPOS[B.i]);
+  h+='<div class="how"><b>How to play:</b> Choose the word for the gap. Then ask a classmate the question!</div>';
+  h+=stripHTML(true);
+  h+='<p style="text-align:center;font-weight:900;margin:.3rem 0">Question '+(B.i+1)+' of '+QB.length+'</p>';
+  var gap=B.ok?'<span style="background:var(--gold);border-radius:.4rem;padding:0 .3rem">'+q[2]+'</span>':'<span style="display:inline-block;min-width:3.5rem;border-bottom:.2rem dashed #fff">&nbsp;</span>';
+  h+='<div class="bigcard" style="background:linear-gradient(135deg,#ef6c00,#e09f00)"><div class="bce">🎄</div><div class="bct">'+gap+' '+esc(q[1])+'</div>'+(B.ok?'<div class="bcs">💡 '+esc(q[5])+'</div>':'')+'</div>';
+  if(!B.ok){opts.forEach(function(o,k){var no=B.tried.indexOf(k)>-1;h+='<button class="opt'+(no?' no':'')+'" data-qbo="'+k+'"'+(no?' disabled':'')+'><span class="L">'+"ABC"[k]+'</span>'+esc(o.t)+'</button>';});
+    if(B.tried.length)h+='<div class="fb bad">❌ Not that one. Try again!</div>';}
+  else h+='<div class="fb ok pop">✓ Great! '+(B.tried.length?'':'+100 points. ')+'Now ask a classmate. They answer with the 💡 words.</div>';
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button>'+(B.ok?'<button class="btn b-green" id="qbNext">Next question ▶</button>':'');
+  on("bk",function(){go("home");});bindStrip();
+  A.querySelectorAll("[data-qbo]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-qbo");
+    if(opts[k].right){B.ok=true;if(!B.tried.length){B.right++;addPts(S.solo?0:S.turn,100);}celebrate(false);}else B.tried.push(k);render();};});
+  on("qbNext",function(){B.i++;B.tried=[];B.ok=false;nextTurn();render();});
+};
+
+/* =====================================================================
+   GAME 8: SANTA'S SACK
+   ===================================================================== */
+function sackDeck(){var d=[];var types=[0,1,2,3];/* say, last, plan, spell */
+  SACK_WORDS.forEach(function(_,w){d.push({t:types[w%4],w:w});});THREES.forEach(function(_,x){d.push({t:4,x:x});});
+  /* mix the types again so they are not in a fixed order */
+  var tt=shuffle(d.filter(function(c){return c.t<4;}).map(function(c){return c.t;}));var k=0;d.forEach(function(c){if(c.t<4)c.t=tt[k++];});
+  return shuffle(d);}
+function sayWord(w,rate){
+  try{if(!("speechSynthesis" in window))return false;var u=new SpeechSynthesisUtterance(w);u.lang="en-AU";u.rate=rate||0.8;
+    var vs=speechSynthesis.getVoices();var v=vs.filter(function(x){return /en[-_]AU/i.test(x.lang);})[0]||vs.filter(function(x){return /en[-_]GB/i.test(x.lang);})[0]||vs.filter(function(x){return /^en/i.test(x.lang);})[0];
+    if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}catch(e){return false;}}
+SCREENS.sack=function(){
+  if(!S.sack||!S.sack.deck)S.sack={deck:sackDeck(),pos:-1,card:null,shown:false};var K=S.sack;
+  if(K.card&&(K.card.t===undefined||SACK_TYPES[K.card.t]===undefined))K.card=null;
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#9e1b2a,#1f7a4d)"><span class="ge">🎅</span><div><small>Game 8 · teams</small><h1 class="disp">Santa\'s Sack</h1></div></div>';
+  h+='<div class="how"><b>How to play:</b> Tap the sack. Read the card. The first team to do it well gets the points! There are '+K.deck.length+' cards. No card comes twice.</div>';
+  h+=stripHTML(false);
+  if(!K.card)h+='<button class="bigcard wide" id="openSack" style="border:0;background:radial-gradient(circle at 50% 40%,#e53950,#9e1b2a);cursor:pointer"><div class="bce" style="font-size:5rem">🛍️</div><div class="bct">Tap the sack!</div></button>';
+  else{var T=SACK_TYPES[K.card.t];var w=K.card.w!==undefined?SACK_WORDS[K.card.w]:null;
+    h+='<div class="bigcard flipin" style="background:linear-gradient(135deg,'+T.col+','+T.col+'cc)"><div style="font-weight:900">'+T.e+' '+T.t+' · card '+(K.pos+1)+' of '+K.deck.length+'</div>';
+    if(T.k==="three")h+='<div class="bce">🎯</div><div class="bct">'+esc(THREES[K.card.x])+'</div>';
+    else if(T.k==="spell"){
+      h+='<div class="bce">🔊</div><div class="spellbox">'+(K.shown?w[0].split("").map(function(ch){return '<span class="sl show">'+esc(ch)+'</span>';}).join(""):w[0].split("").map(function(){return '<span class="sl"></span>';}).join(""))+'</div>';
+      h+='<div class="bcs">'+esc(T.d)+'</div><div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn b-gold" id="sayIt">🔊 Listen</button><button class="btn b-white" id="saySlow">🐢 Slowly</button><button class="btn b-white" id="showSp">'+(K.shown?'🙈 Hide':'👀 Show the word')+'</button></div>';
+      if(!("speechSynthesis" in window))h+='<div class="note red" style="color:var(--ink)">This device cannot speak. Teacher: say the word. Then tap Show the word.</div>';
+    }
+    else h+='<div class="bce" style="font-size:3.6rem">'+w[1]+'</div><div class="bct" style="font-size:min(2.2rem,10vw)">'+esc(w[0])+'</div><div class="bcs">'+esc(T.d)+'</div>';
+    h+='</div><div class="row"><button class="btn b-white" id="skTimer">⏱ 30 seconds</button></div>';
+    h+='<p style="font-weight:900;margin:.6rem 0 .2rem">Who did it? (+100)</p><div class="row">';
+    teamsList().forEach(function(i){h+='<button class="btn" style="background:'+TEAM_COL[i]+';color:#fff" data-skw="'+i+'">'+(S.solo?'🙋':TEAM_EMO[i])+' '+esc(tName(i))+'</button>';});h+='</div>';}
+  A.innerHTML=h;
+  BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button>'+(K.card?'<button class="btn b-red" id="nextSack">🛍️ Next card</button>':'');
+  on("bk",function(){go("home");});bindStrip();
+  var draw=function(){K.pos++;if(K.pos>=K.deck.length){K.deck=sackDeck();K.pos=0;toast("All cards used. New sack!");}K.card=K.deck[K.pos];K.shown=false;render();
+    if(SACK_TYPES[K.card.t].k==="spell"){var word=SACK_WORDS[K.card.w][0],card=K.card;setTimeout(function(){if(cur==="sack"&&S.sack.card===card)sayWord(word);},500);}};
+  on("openSack",draw);on("nextSack",draw);on("skTimer",function(){startTimer(30);});
+  on("sayIt",function(){if(!sayWord(SACK_WORDS[K.card.w][0]))toast("Teacher: please say the word.");});
+  on("saySlow",function(){if(!sayWord(SACK_WORDS[K.card.w][0],0.55))toast("Teacher: please say the word.");});
+  on("showSp",function(){K.shown=!K.shown;render();});
+  A.querySelectorAll("[data-skw]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-skw");addPts(i,100);toast("+100 for "+tName(i)+"!");celebrate(false);draw();};});
+};
+
+/* =====================================================================
+   GAME 9: AUSSIE PUB QUIZ  (6 rounds x 10 = 60 questions) [q, right, wrong, wrong]
+   ===================================================================== */
+var PQ=[
+ {t:"Christmas words",e:"🎄",q:[
+  ["Children hang this up for Santa's presents.","a stocking","a woolly glove","a hat"],
+  ["What do we call 24 December?","Christmas Eve","Boxing Day","New Year's Eve"],
+  ["What do people send to say Merry Christmas?","a card","a receipt","a menu"],
+  ["A long, shiny decoration for the tree is ...","tinsel","a scarf","string"],
+  ["Santa's little helpers make toys. They are ...","elves","koalas","pilots"],
+  ["What colour is Rudolph's nose?","red","blue","green"],
+  ["A green circle of leaves on a door is a ...","wreath","bell","Christmas sock"],
+  ["We cover presents with ...","wrapping paper","sandpaper","baking paper"],
+  ["Where does Santa live?","the North Pole","the beach","the middle of the moon"],
+  ["What is a short way to write Christmas?","Xmas","Chms","XC"]]},
+ {t:"Summer and the beach",e:"🏖️",q:[
+  ["Which months are summer in Australia?","December, January and February","June, July and August","March, April and May"],
+  ["Put this on your skin. It stops sunburn.","sunscreen","shampoo","toothpaste"],
+  ["Aussies wear these on their feet at the beach. They are ...","thongs","boots","slippers"],
+  ["At the beach, swim between the red and yellow ...","flags","trees","cars"],
+  ["Who keeps swimmers safe at the beach?","lifesavers","bus drivers","chefs"],
+  ["You ride on the waves with a ...","surfboard","skateboard","ironing board"],
+  ["Slip, slop, slap! You slap on a ...","hat","shoe","sandwich"],
+  ["At the beach, children build a ...","sandcastle","snowman","house of cards"],
+  ["In summer, it is often over 35 degrees. The weather is very ...","hot","8 degrees","minus 10 degrees"],
+  ["Very hot and dry weather can start ...","bushfires","snowstorms","floods"]]},
+ {t:"Food and drink",e:"🍤",q:[
+  ["Pavlova has fruit, cream and ...","meringue","rice","cheddar cheese"],
+  ["Which seafood do many Aussies eat cold at Christmas?","prawns","roast beef","tofu"],
+  ["Aussies cook sausages on a ...","barbecue","bed","bus"],
+  ["In Aussie slang, a snag is a ...","sausage","snake","shopping bag"],
+  ["A lamington is a small cake with chocolate and ...","coconut","chilli","fried onion"],
+  ["This sweet orange fruit is very popular in summer. It is a ...","mango","potatoes","garlic"],
+  ["A dessert with cake, custard, jelly and cream is ...","trifle","salad","tomato soup"],
+  ["A cold drink with lots of fruit juice is ...","fruit punch","hot green tea","gravy"],
+  ["Christmas pudding is a kind of ...","dessert","drink","salad"],
+  ["In Aussie slang, brekkie means ...","breakfast","lunch","a late dinner"]]},
+ {t:"Aussie animals and places",e:"🦘",q:[
+  ["This animal hops. It carries its baby in a pouch.","a kangaroo","a koala","a cockatoo"],
+  ["Koalas eat leaves from ...","gum trees","palm trees","apple trees"],
+  ["A big Aussie bird that cannot fly is an ...","emu","eagle","owl"],
+  ["Which Sydney building has white sails?","the Opera House","the Harbour Bridge","the Town Hall"],
+  ["Where are the famous New Year's Eve fireworks in Sydney?","the Harbour Bridge","the Blue Mountains","the airport"],
+  ["What is the capital city of Australia?","Canberra","Sydney","Melbourne"],
+  ["The most famous beach in Sydney starts with B. It is ...","Bondi","Waikiki","Copacabana"],
+  ["Santa's six white boomers are ...","kangaroos","dogs","white horses"],
+  ["Which Sydney tree has purple flowers in November?","jacaranda","gum tree","palm tree"],
+  ["Hobart is in ...","Tasmania","Queensland","Western Australia"]]},
+ {t:"Holidays and celebrations",e:"🎆",q:[
+  ["Boxing Day is on ...","26 December","25 December","31 December"],
+  ["The night of 31 December is called ...","New Year's Eve","Christmas Eve","Boxing Day"],
+  ["At midnight on New Year's Eve, people watch ...","fireworks","the news","a cricket match"],
+  ["We say Happy New Year on ...","1 January","25 December","26 January"],
+  ["Which sport starts on Boxing Day?","test cricket","ice hockey","basketball"],
+  ["On Boxing Day, many shops have big ...","sales","parades","exams"],
+  ["In a Kris Kringle, you give a present to ...","one secret person","every person","yourself"],
+  ["At Carols by Candlelight, people sing ...","Christmas songs","rap songs","the times tables"],
+  ["What is on 26 January?","Australia Day","Christmas Day","Easter"],
+  ["What do people say on 25 December?","Merry Christmas!","Happy birthday to you!","Good luck!"]]},
+ {t:"Emoji round",e:"😀",q:[
+  ["🏖️ + 🏰","a sandcastle","a snowman","a lighthouse"],
+  ["☀️ + 🧴","sunscreen","sunflower","sunrise"],
+  ["🎄 + 💡","Christmas lights","Christmas cake","Christmas cards"],
+  ["🎅 + 🏄","Santa surfing","a kangaroo bed","a koala car"],
+  ["🍤 + 🔥","prawns on the barbie","prawn soup","fish and chips at the beach"],
+  ["🎆 + 🌉","fireworks on the Harbour Bridge","rain on the bridge","a bridge walk"],
+  ["🕯️ + 🎶","Carols by Candlelight","a birthday party","a fire alarm at school"],
+  ["🎁 + 📦 + 26","Boxing Day","Christmas Eve","New Year's Day"],
+  ["🍰 + 🍓 + 🥝","pavlova","pizza","pumpkin pie"],
+  ["🏏 + 🏟️","cricket","a tennis match","a swimming race"]]}
+];
+
+function pqFresh(){return {r:-1,i:0,phase:"menu",reveal:0,scored:{},rs:{},right:0,shown:false,mark:null,done:{}};}
+SCREENS.pub=function(){
+  if(!S.pub)S.pub=pqFresh();var P=S.pub;
+  var h='<div class="chalk"><div class="chalkin"><div class="pqtitle">🧠🥤 The Arvo Pub Quiz</div><div class="pqsub">Christmas and summer · 6 rounds · 60 questions</div>';
+  if(P.phase==="menu"){
+    h+='<div class="pqhow">'+(S.solo?'Read the question. Say or write your answer. Then see the answer. How many can you get?':'1. The quizmaster shows 10 questions. 2. Teams write their answers on paper. 3. See the answers at the end. 4. Count your points.')+'</div><div class="pqrounds">';
+    PQ.forEach(function(r,k){var d=P.done[k];h+='<button class="pqr'+(d?' done':'')+'" data-pqr="'+k+'"><span class="pqre">'+r.e+'</span><b>Round '+(k+1)+'</b><span>'+esc(r.t)+'</span>'+(d?'<small>✓ Done</small>':'')+'</button>';});
+    h+='</div>';
+  }else{
+    var R=PQ[P.r];
+    h+='<div class="pqround">'+R.e+' Round '+(P.r+1)+': '+esc(R.t)+'</div>';
+    if(P.phase==="q"){
+      var it=R.q[P.i];
+      h+='<div class="pqnum">Question '+(P.i+1)+' of 10</div><div class="pqq'+(P.r===5?' emo':'')+'">'+esc(it[0])+'</div>';
+      if(!S.solo)h+='<div class="pqwrite">✏️ Write your answer.</div>';
+      else if(P.shown){h+='<div class="pqans">'+esc(it[1])+'</div>';
+        if(P.mark===null)h+='<div class="pqmark"><button class="pqo" id="pqYes">✓ I got it!</button><button class="pqo" id="pqNo">✗ Not this time</button></div>';
+        else h+='<div class="pqfb'+(P.mark?'':' bad')+'">'+(P.mark?'✓ Great! +100':'Next time!')+'</div>';}
+        }else if(P.phase==="ans"){
+      h+='<div class="pqnum">The answers</div><div class="pqlist">';
+      R.q.forEach(function(it,k){var show=k<P.reveal;
+        h+='<div class="pqa'+(show?' show':'')+'"><b>'+(k+1)+'</b><span class="pqaq">'+esc(it[0])+'</span><span class="pqal">'+(show?esc(it[1]):'?')+'</span></div>';});
+      h+='</div>';
+    }else if(P.phase==="score"){
+      h+='<div class="pqnum">How many did each team get right?</div><div class="pqscore">';
+      teamsList().forEach(function(i){var v=P.rs[i]||0;
+        h+='<div class="pqs" style="--tc:'+TEAM_COL[i]+'"><b>'+TEAM_EMO[i]+' '+esc(tName(i))+'</b><div class="pqstep"><button data-pqm="'+i+'" aria-label="One less">−</button><span>'+v+'</span><button data-pqp="'+i+'" aria-label="One more">+</button></div>'+
+          '<small>'+(v*100)+' points</small></div>';});
+      h+='</div>';
+    }else if(P.phase==="end"){
+      h+='<div class="pqq">🎉 Round '+(P.r+1)+' finished!</div>'+(S.solo?'<div class="pqfb">You got '+P.right+' right in this round.</div>':'');
+    }
+  }
+  h+='</div></div>';
+  if(!S.solo&&P.phase!=="menu")h+=stripHTML(false);
+  A.innerHTML=h;
+  /* bottom bar per phase */
+  var bb='<button class="btn b-white" id="bk">'+(P.phase==="menu"?'🏠 Games':'📋 Rounds')+'</button>';
+  if(P.phase==="q"){bb+='<button class="btn b-white" id="pqT">⏱ 30 sec</button>'+(P.i>0&&!S.solo?'<button class="btn b-white" id="pqPrev">◀</button>':'');
+    if(S.solo&&!P.shown)bb+='<button class="btn b-gold" id="pqShow">👀 Show the answer</button>';
+    if(!S.solo||P.mark!==null)bb+='<button class="btn b-green" id="pqNext">'+(P.i<9?'Next question ▶':(S.solo?'Finish ▶':'See the answers ▶'))+'</button>';}
+  if(P.phase==="ans")bb+=(P.reveal<10?'<button class="btn b-gold" id="pqRev">👀 Show answer '+(P.reveal+1)+'</button><button class="btn b-white" id="pqAll">Show all</button>':'<button class="btn b-green" id="pqToScore">Count the points ▶</button>');
+  if(P.phase==="score")bb+='<button class="btn b-green" id="pqAdd">✓ Add to the Christmas Cup</button>';
+  if(P.phase==="end")bb+='<button class="btn b-green" id="pqMenu">Next round ▶</button>';
+  if(P.phase==="menu")bb+='<button class="btn b-gold" id="pqReset">↺ New quiz</button>';
+  BAR.innerHTML=bb;
+  on("bk",function(){if(P.phase==="menu")go("home");else{P.phase="menu";render();}});
+  if(!S.solo)bindStrip();
+  A.querySelectorAll("[data-pqr]").forEach(function(b){b.onclick=function(){P.r=+b.getAttribute("data-pqr");P.i=0;P.phase="q";P.reveal=0;P.rs={};P.shown=false;P.mark=null;P.right=0;render();};});
+  on("pqShow",function(){P.shown=true;render();});
+  on("pqYes",function(){P.mark=true;P.right++;addPts(0,100);celebrate(false);render();});
+  on("pqNo",function(){P.mark=false;render();});
+  on("pqT",function(){startTimer(30);});
+  on("pqPrev",function(){P.i--;P.shown=S.solo;P.mark=S.solo?false:null;render();});
+  on("pqNext",function(){if(P.i<9){P.i++;P.shown=false;P.mark=null;}else{if(S.solo){P.phase="end";P.done[P.r]=1;}else{P.phase="ans";P.reveal=0;}}render();});
+  on("pqRev",function(){P.reveal++;render();});
+  on("pqAll",function(){P.reveal=10;render();});
+  on("pqToScore",function(){P.phase="score";render();});
+  A.querySelectorAll("[data-pqp]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-pqp");P.rs[i]=Math.min(10,(P.rs[i]||0)+1);render();};});
+  A.querySelectorAll("[data-pqm]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-pqm");P.rs[i]=Math.max(0,(P.rs[i]||0)-1);render();};});
+  on("pqAdd",function(){teamsList().forEach(function(i){var v=(P.rs[i]||0)*100;if(v)addPts(i,v);});P.done[P.r]=1;P.phase="end";celebrate(true);render();});
+  on("pqMenu",function(){P.phase="menu";render();});
+  var arm=false;on("pqReset",function(){if(!arm&&Object.keys(P.done).length){arm=true;this.textContent="Tap again for a new quiz";var t=this;setTimeout(function(){arm=false;t.textContent="↺ New quiz";},4000);return;}S.pub=pqFresh();render();});
+};
+
+/* =====================================================================
+   GAME 10: CAROL KARAOKE (public domain carols, all published before 1929)
+   tune: [note, beats] per line ; R = rest
+   ===================================================================== */
+var CAROLS=[
+ {id:"jb",t:"Jingle Bells",e:"🔔",info:"James Lord Pierpont, 1857 · chorus",col:"#d62839",
+  words:[["sleigh","a sled that animals pull on snow"],["ride","go on something that moves"],["one-horse","pulled by one horse"],["open","with no roof"]],
+  lines:["Jingle bells, jingle bells,","Jingle all the way!","Oh, what fun it is to ride","In a one-horse open sleigh, hey!","Jingle bells, jingle bells,","Jingle all the way!","Oh, what fun it is to ride","In a one-horse open sleigh!"],
+  tune:[[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2]],[["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4]],
+        [["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1]],[["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2]],
+        [["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2]],[["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4]],
+        [["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1]],[["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]]],
+  rounds:[[["Jingle all the way!","Jingle every day!","Jingle in the bay!"]],
+          [["Oh, what fun it is to ride","Oh, how hot it is today","Oh, what fun it is to swim"]],
+          [["Jingle bells, jingle bells,","Jingle shells, jingle shells,","Jingle bells, single bells,"]]]},
+ {id:"ww",t:"We Wish You a Merry Christmas",e:"🎁",info:"Traditional English carol",col:"#1f7a4d",
+  words:[["wish","hope something good happens to someone"],["merry","happy"],["New Year","1 January, the start of the year"]],
+  lines:["We wish you a merry Christmas,","We wish you a merry Christmas,","We wish you a merry Christmas,","And a happy New Year!"],
+  tune:[[["D4",1],["G4",1],["G4",.5],["A4",.5],["G4",.5],["F#4",.5],["E4",1],["E4",1]],[["E4",1],["A4",1],["A4",.5],["B4",.5],["A4",.5],["G4",.5],["F#4",1],["D4",1]],
+        [["D4",1],["B4",1],["B4",.5],["C5",.5],["B4",.5],["A4",.5],["G4",1],["E4",1]],[["D4",.5],["D4",.5],["E4",1],["A4",1],["F#4",1],["G4",3]]],
+  rounds:[[["And a happy New Year!","And a happy birthday!","And a sunny New Year!"]],
+          [["We wish you a merry Christmas,","We want you at our Christmas,","We wish you a sunny Christmas,"]]]},
+ {id:"dh",t:"Deck the Halls",e:"🎄",info:"Traditional Welsh tune · English words 1862",col:"#00a6a6",
+  words:[["deck","decorate"],["boughs of holly","branches of a green Christmas plant"],["jolly","happy"],["fa la la","just fun singing sounds!"]],
+  lines:["Deck the halls with boughs of holly,","Fa la la la la, la la la la!","'Tis the season to be jolly,","Fa la la la la, la la la la!","Don we now our gay apparel,","Fa la la, la la la, la la la!","Troll the ancient Yuletide carol,","Fa la la la la, la la la la!"],
+  tune:[[["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1]],[["D4",.5],["E4",.5],["F4",.5],["D4",.5],["E4",1.5],["D4",.5],["C4",1],["B3",1],["C4",2]],
+        [["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1]],[["D4",.5],["E4",.5],["F4",.5],["D4",.5],["E4",1.5],["D4",.5],["C4",1],["B3",1],["C4",2]],
+        [["D4",1.5],["E4",.5],["F4",1],["D4",1],["E4",1.5],["F4",.5],["G4",1],["D4",1]],[["E4",.5],["F#4",.5],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",1],["G4",2]],
+        [["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1]],[["A4",.5],["A4",.5],["A4",.5],["A4",.5],["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",2]]],
+  rounds:[[["Deck the halls with boughs of holly,","Deck the halls with lots of jelly,","Deck the walls with bags of lollies,"],["Fa la la la la, la la la la!","Ho ho ho ho ho, ho ho ho ho!","La la fa fa fa, fa fa la la!"]],
+          [["'Tis the season to be jolly,","'Tis the season to be sleepy,","'Tis the reason to be jolly,"]],
+          [["Don we now our gay apparel,","Don we now our shoes and socks,","Don we now our summer hats,"]],
+          [["Fa la la, la la la, la la la!","Ho ho ho, ho ho ho, ho ho ho!","La la la, fa fa fa, la la la!"],["Troll the ancient Yuletide carol,","Sing the happy summer carol,","Troll the ancient Christmas parrot,"]]]},
+ {id:"sn",t:"Silent Night",e:"⭐",info:"Joseph Mohr, 1818 · English words 1859",col:"#8e6bd8",
+  words:[["silent","very quiet"],["calm","quiet and peaceful"],["infant","a baby"],["tender","soft and gentle"],["peace","quiet, with no fighting"]],
+  lines:["Silent night, holy night,","All is calm, all is bright,","Round yon Virgin, Mother and Child,","Holy Infant so tender and mild,","Sleep in heavenly peace,","Sleep in heavenly peace."],
+  tune:[[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3]],[["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3]],
+        [["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]],[["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]],
+        [["D5",2],["D5",1],["F5",1.5],["D5",.5],["B4",1],["C5",3],["E5",3]],[["C5",1],["G4",1],["E4",1],["G4",1.5],["F4",.5],["D4",1],["C4",6]]],
+  rounds:[[["All is calm, all is bright,","All is loud, all is bright,","All is calm, all is white,"]],
+          [["Silent night, holy night,","Quiet night, starry night,","Silent night, sunny night,"],["Holy Infant so tender and mild,","Holy baby so happy and wild,","Holy Infant so tender and kind,"]],
+          [["Sleep in heavenly peace,","Swim in heavenly seas,","Sleep in a heavenly bed,"]],
+          [["Round yon Virgin, Mother and Child,","Round the garden, Mother and Child,","Round yon Virgin, Mother and wild,"]]]},
+ {id:"jo",t:"Jolly Old Saint Nicholas",e:"🎅",info:"Traditional, 1860s",col:"#e09f00",tune:null,
+  words:[["lean your ear","come close to listen"],["a single soul","one person"],["whisper","speak very quietly"]],
+  lines:["Jolly old Saint Nicholas,","Lean your ear this way!","Don't you tell a single soul","What I'm going to say;","Christmas Eve is coming soon;","Now, you dear old man,","Whisper what you'll bring to me;","Tell me if you can."],
+  rounds:[[["Lean your ear this way!","Lean your car this way!","Turn your ear away!"]],
+          [["Christmas Eve is coming soon;","Boxing Day is coming soon;","Christmas Eve is going soon;"],["Tell me if you can.","Sell me if you can.","Tell me if you can't."]],
+          [["Don't you tell a single soul","Please tell every single soul","Don't you tell a single fish"]]]},
+ {id:"up",t:"Up on the Housetop",e:"🏠",info:"Benjamin Hanby, 1864",col:"#3949ab",tune:null,
+  words:[["housetop","the roof of a house"],["pause","stop for a short time"],["chimney","a pipe on the roof for smoke"],["joys","happy things"]],
+  lines:["Up on the housetop reindeer pause,","Out jumps good old Santa Claus;","Down through the chimney with lots of toys,","All for the little ones' Christmas joys.","Ho, ho, ho! Who wouldn't go?","Ho, ho, ho! Who wouldn't go?","Up on the housetop, click, click, click,","Down through the chimney with good Saint Nick."],
+  rounds:[[["Out jumps good old Santa Claus;","Out swims good old Santa Claus;","Out jumps good old Santa's cat;"]],
+          [["Ho, ho, ho! Who wouldn't go?","Ha, ha, ha! Who wouldn't go?","Ho, ho, ho! Who wants to go?"]],
+          [["Up on the housetop, click, click, click,","Up on the beach, click, click, click,","Up on the housetop, quick, quick, quick,"],["Down through the chimney with good Saint Nick.","Down through the window with good Saint Nick.","Down through the chimney with a big red stick."]]]}
+];
+var CARPOS="CBABCBAACABBCACCABACCBAB"; /* in order: jb r1, jb r2, ww r1, ww r2, dh r1a, dh r1b, dh r2, sn r1, sn r2a, sn r2b, sn r3 */
+function carPosIndex(si,ri,bi){var n=0;for(var s=0;s<CAROLS.length;s++)for(var r=0;r<CAROLS[s].rounds.length;r++)for(var b=0;b<CAROLS[s].rounds[r].length;b++){if(s===si&&r===ri&&b===bi)return n;n++;}return 0;}
+var NOTE={"B3":246.94,"C4":261.63,"D4":293.66,"E4":329.63,"F4":349.23,"F#4":369.99,"G4":392.00,"A4":440.00,"B4":493.88,"C5":523.25,"D5":587.33,"E5":659.25,"F5":698.46};
+var carPlay={on:false,timers:[],line:-1};
+function carStop(){carPlay.timers.forEach(clearTimeout);carPlay.timers=[];carPlay.on=false;carPlay.line=-1;
+  A.querySelectorAll(".kline.now").forEach(function(e){e.classList.remove("now");});var b=$("carPlay");if(b)b.innerHTML="▶ Play the tune";}
+function bell(f,t0,dur){try{[1,2].forEach(function(m,k){var o=actx.createOscillator(),g=actx.createGain();o.type=k?"sine":"triangle";o.frequency.value=f*m;
+  g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(k?0.07:0.28,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(0.35,dur*1.15));
+  o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+Math.max(0.4,dur*1.2));});}catch(e){}}
+function carStart(C,slow){
+  audioInit();if(!actx){toast("Sound does not work on this device. Sing without music!");return;}
+  carStop();carPlay.on=true;var beat=slow?0.62:0.42;var t=actx.currentTime+0.35;var ms=350;
+  C.tune.forEach(function(line,li){
+    carPlay.timers.push(setTimeout(function(){carPlay.line=li;A.querySelectorAll(".kline").forEach(function(e,k){e.classList.toggle("now",k===li);if(k===li)try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}});},ms));
+    line.forEach(function(n){var d=n[1]*beat;if(n[0]!=="R")bell(NOTE[n[0]],t,d);t+=d;ms+=d*1000;});
+  });
+  carPlay.timers.push(setTimeout(function(){carStop();toast("🎉 Great singing!");},ms+600));
+  var b=$("carPlay");if(b)b.innerHTML="⏹ Stop";
+}
+SCREENS.carol=function(){
+  if(!S.carol)S.carol={song:-1,mode:"game",round:0,blank:0,tried:[],filled:{},slow:false,done:{}};var K=S.carol;
+  carStop();
+  var h='<div class="ghead" style="background:linear-gradient(135deg,#d62839,#8e6bd8)"><span class="ge">🎤</span><div><small>Game 10 · teams or solo</small><h1 class="disp">Carol Karaoke</h1></div></div>';
+  if(K.song<0){
+    h+='<div class="how"><b>How to play:</b> Choose a song. Some lines are missing! Choose the missing line. Then sing the whole song together. 🎶</div><div class="games">';
+    CAROLS.forEach(function(C,i){var d=K.done[C.id]||0;h+='<button class="gtile" data-song="'+i+'"><div class="gtop" style="background:linear-gradient(135deg,'+C.col+','+C.col+'cc)"><span class="bauble" style="--bc:'+C.col+'">'+C.e+'</span></div>'+
+      '<div class="gbody"><b class="disp">'+esc(C.t)+'</b><span>'+esc(C.info)+'</span><span class="gmode">'+(d?'✓ '+d+' of '+C.rounds.length+' rounds':C.rounds.length+' rounds')+' · Free to sing</span></div></button>';});
+    h+='</div>';
+    A.innerHTML=h;BAR.innerHTML='<button class="btn b-white" id="bk">🏠 Games</button>';on("bk",function(){go("home");});
+    A.querySelectorAll("[data-song]").forEach(function(b){b.onclick=function(){K.song=+b.getAttribute("data-song");K.mode="game";K.round=0;K.blank=0;K.tried=[];K.filled={};render();};});
+    return;
+  }
+  var C=CAROLS[K.song],R=C.rounds[K.round]||C.rounds[0];
+  h+='<div class="row" style="margin:.3rem 0"><button class="chip'+(K.mode==="game"?' on':'')+'" id="mGame">🧩 Find the missing line</button><button class="chip'+(K.mode==="sing"?' on':'')+'" id="mSing">🎶 Sing along</button></div>';
+  if(K.mode==="game")h+=stripHTML(true);
+  /* lyrics */
+  var nrm=function(x){return x.replace(/[\s.,!?]+$/,"").toLowerCase();};
+  var blanks=K.mode==="game"?R.map(function(b){return nrm(b[0]);}):[];
+  h+='<div class="karaoke" style="--kc:'+C.col+'"><div class="ktitle">'+C.e+' '+esc(C.t)+'</div>';
+  C.lines.forEach(function(L,li){var bi=blanks.indexOf(nrm(L));var isBlank=bi>-1&&!K.filled[bi];
+    h+='<div class="kline'+(isBlank?' blank':'')+(isBlank&&bi===K.blank?' cur':'')+(bi>-1&&K.filled[bi]?' fill':'')+'">'+(isBlank?'♪ <span>'+(R.length>1?(bi+1)+'. ':'')+'_______________</span> ♪':esc(L))+'</div>';});
+  h+='</div>';
+  if(K.mode==="game"){
+    var allDone=R.every(function(_,i){return K.filled[i];});
+    if(!allDone){
+      var b=R[K.blank],opts=placeOpts(b,CARPOS[carPosIndex(K.song,K.round,K.blank)]);
+      h+='<div class="card leaf"><p style="font-weight:900;margin:0 0 .3rem">Round '+(K.round+1)+' of '+C.rounds.length+' · Missing line'+(R.length>1?' '+(K.blank+1)+' of '+R.length:'')+': which one is right?</p>';
+      opts.forEach(function(o,k){var no=K.tried.indexOf(k)>-1;h+='<button class="opt'+(no?' no':'')+'" data-co="'+k+'"'+(no?' disabled':'')+'><span class="L">'+"ABC"[k]+'</span>'+esc(o.t)+'</button>';});
+      if(K.tried.length)h+='<div class="fb bad">❌ Not that one. '+(S.solo?'Try again!':'Next team, try!')+'</div>';
+      h+='</div>';
+    }else h+='<div class="bigcard pop" style="background:linear-gradient(135deg,'+C.col+',#e09f00)"><div class="bce">🎉</div><div class="bct">You found it! Now sing it together!</div></div>';
+  }else{
+    h+='<div class="card ribbon"><h2 class="disp" style="font-size:1rem">📖 Words to know</h2><div class="kwords">'+C.words.map(function(w){return '<span><b>'+esc(w[0])+'</b> = '+esc(w[1])+'</span>';}).join("")+'</div>'+
+      '<p class="sub" style="margin-top:.5rem">🎵 '+esc(C.info)+'. This song is free to sing and share.'+(C.tune?'':' There is no music for this song. Your teacher starts. Everyone sings!')+'</p></div>';
+  }
+  A.innerHTML=h;
+  var bb='<button class="btn b-white" id="bk">🎤 Songs</button>';
+  if(K.mode==="sing"&&C.tune)bb+='<button class="btn b-red" id="carPlay">▶ Play the tune</button><button class="btn b-white" id="carSlow">'+(K.slow?'🐢 Slow: ON':'🐢 Slow: OFF')+'</button>';
+  else{var allD=R.every(function(_,i){return K.filled[i];});if(allD)bb+='<button class="btn b-green" id="toSing">🎶 Sing along</button>'+(K.round<C.rounds.length-1?'<button class="btn b-gold" id="nextRound">Next round ▶</button>':'');}
+  BAR.innerHTML=bb;
+  on("bk",function(){carStop();K.song=-1;render();});
+  on("mGame",function(){K.mode="game";render();});on("mSing",function(){K.mode="sing";render();});on("toSing",function(){K.mode="sing";render();});
+  on("nextRound",function(){K.round++;K.blank=0;K.tried=[];K.filled={};render();});
+  on("carPlay",function(){if(carPlay.on)carStop();else carStart(C,K.slow);});
+  on("carSlow",function(){K.slow=!K.slow;save();this.innerHTML=K.slow?'🐢 Slow: ON':'🐢 Slow: OFF';});
+  if(K.mode==="game"){bindStrip();
+    A.querySelectorAll("[data-co]").forEach(function(btn){btn.onclick=function(){var b=R[K.blank],opts=placeOpts(b,CARPOS[carPosIndex(K.song,K.round,K.blank)]);var k=+btn.getAttribute("data-co");
+      if(opts[k].right){if(!K.tried.length)addPts(S.solo?0:S.turn,100);K.filled[K.blank]=1;K.tried=[];
+        var nb=R.findIndex(function(_,i){return !K.filled[i];});if(nb>-1)K.blank=nb;else{K.done[C.id]=Math.max(K.done[C.id]||0,K.round+1);celebrate(true);}
+        nextTurn();}
+      else{K.tried.push(k);if(!S.solo)nextTurn();}
+      render();};});}
+};
+
+/* =====================================================================
+   TIMER (shared)
+   ===================================================================== */
+function tLeft(){var t=S.timer;if(t.end)return Math.max(0,t.end-Date.now());if(t.left!=null)return t.left;return t.secs*1000;}
+function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+var actx=null;function audioInit(){try{if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)actx=new AC();}if(actx&&actx.state==="suspended")actx.resume();}catch(e){}}
+function jingle(){try{if(!actx)return;var n=actx.currentTime;[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach(function(f,i){if(!f)return;var o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;
+  var d=i*0.16;g.gain.setValueAtTime(0.0001,n+d);g.gain.exponentialRampToValueAtTime(0.35,n+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d+0.3);o.connect(g);g.connect(actx.destination);o.start(n+d);o.stop(n+d+0.32);});}catch(e){}}
+function startTimer(secs){audioInit();S.timer.secs=secs;S.timer.end=Date.now()+secs*1000;S.timer.left=null;S.timer.up=false;save();drawTimer();}
+function drawTimer(){var t=S.timer,b=$("tbTimer"),left=tLeft(),run=!!t.end;
+  b.className="tb"+(t.up?" up":(run?(left<=10000?" low":" on"):(t.left!=null?" on":"")));
+  b.innerHTML=t.up?'<span>⏰</span>Time!':((run||t.left!=null)?'<span>⏱</span><b class="tnum">'+fmt(left)+'</b>':'<span>⏱</span>Timer');
+  if(!MOD.hidden&&$("tBig"))$("tBig").textContent=fmt(left);}
+function openTimer(){
+  var t=S.timer,run=!!t.end,paused=!t.end&&t.left!=null;
+  var h='<h2 class="disp" style="font-size:1.2rem;text-align:center">⏱ Timer</h2><div id="tBig" style="font-family:Consolas,monospace;font-weight:700;font-size:min(3.4rem,18vw);text-align:center;color:var(--green-d)">'+fmt(tLeft())+'</div>';
+  if(t.up)h+='<div class="fb bad" style="text-align:center;font-size:1.3rem">⏰ Time is up!</div>';
+  h+='<div class="row" style="justify-content:center">';[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[600,"10 min"]].forEach(function(o){h+='<button class="chip'+(t.secs===o[0]?' on':'')+'" data-ts="'+o[0]+'">'+o[1]+'</button>';});h+='</div>';
+  h+='<div class="row" style="margin-top:.6rem;justify-content:center">'+(run?'<button class="btn b-gold" id="tPa">⏸ Pause</button>':'<button class="btn b-green" id="tGo">▶ '+(paused?'Keep going':'Start')+'</button>')+'<button class="btn b-white" id="tRs">↺ Reset</button></div>';
+  openModal(h);
+  MB.querySelectorAll("[data-ts]").forEach(function(b){b.onclick=function(){startTimer(+b.getAttribute("data-ts"));openTimer();};});
+  on("tGo",function(){audioInit();var left=tLeft();if(left<=0)left=t.secs*1000;t.end=Date.now()+left;t.left=null;t.up=false;save();openTimer();drawTimer();});
+  on("tPa",function(){t.left=Math.max(1000,t.end-Date.now());t.end=null;save();openTimer();drawTimer();});
+  on("tRs",function(){t.end=null;t.left=null;t.up=false;save();openTimer();drawTimer();});
+}
+setInterval(function(){var t=S.timer;if(t.end&&Date.now()>=t.end){t.end=null;t.left=0;t.up=true;save();jingle();toast("⏰ Time is up!");}drawTimer();},250);
+document.addEventListener("pointerdown",function(){if(S.timer.end)audioInit();},{passive:true});
+
+/* =====================================================================
+   FESTIVE EFFECTS
+   ===================================================================== */
+(function(){var ch=["✨","⭐","❄","🌟"];for(var i=0;i<14;i++){var s=document.createElement("span");s.className="spark";s.textContent=ch[i%4];s.style.left=(Math.random()*95)+"%";s.style.bottom="-2rem";
+  s.style.animationDuration=(12+Math.random()*12)+"s";s.style.animationDelay=(-Math.random()*20)+"s";s.style.fontSize=(.5+Math.random()*.6)+"rem";s.setAttribute("aria-hidden","true");document.body.appendChild(s);}})();
+var fx=$("fx"),fc=fx.getContext("2d"),parts=[],anim=null;
+function celebrate(big){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  fx.width=innerWidth;fx.height=innerHeight;var cols=["#d62839","#1f7a4d","#ffc93c","#ffffff","#00a6a6","#8e6bd8"];var emo=["⭐","🎁","🎄","🦘","☀️"];
+  for(var i=0;i<(big?200:70);i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:6+Math.random()*8,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:110+Math.random()*60,e:(big&&i%12===0)?emo[i%5]:null});
+  if(!anim)anim=requestAnimationFrame(tick);}
+function tick(){fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(function(p){return p.life>0&&p.y<fx.height+40;});
+  parts.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life--;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);
+    if(p.e){fc.font="26px sans-serif";fc.fillText(p.e,-13,9);}else{fc.fillStyle=p.c;fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}fc.restore();});
+  anim=parts.length?requestAnimationFrame(tick):null;if(!anim)fc.clearRect(0,0,fx.width,fx.height);}
+
+/* go */
+render();drawTimer();
+})();
+</script>
+</body>
+</html>
